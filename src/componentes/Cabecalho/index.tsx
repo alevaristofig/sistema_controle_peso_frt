@@ -1,84 +1,32 @@
-import { ReactElement, useState } from "react";
-import { Link } from 'react-router-dom';
+import { ReactElement, useState } from 'react';
 
 import { authService } from '../../service/auth';
+import { IPessoa } from '../../interfaces/pessoa/pessoa.interface';
 
-import { FiHome } from 'react-icons/fi';
-import { VscPerson } from "react-icons/vsc";
-import { LiaWeightHangingSolid, LiaRunningSolid  } from 'react-icons/lia';
-import { GiWeightLiftingUp } from 'react-icons/gi';
-import { FaBowlFood } from 'react-icons/fa6';
-import { BiFoodMenu } from "react-icons/bi";
-import { CiMedicalClipboard } from "react-icons/ci";
-import { TbLogout2 } from 'react-icons/tb';
-
-import styles from './Cabecalho.module.css';
-
-import avatarImg from '../../assets/coracao.jpeg';
-
-import 'bootstrap/dist/css/bootstrap.css';
-import { IPessoa } from "../../interfaces/pessoa/pessoa.interface";
+import SidebarAvatar from './SidebarAvatar';
+import SidebarNavItem from './SidebarNavItem';
+import { sidebarNavItems } from './sidebarNavItems';
 
 const Cabecalho = (): ReactElement => {
-
-    const IconeHome = FiHome as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
-    const IconePessoa = VscPerson as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
-    const IconePeso = LiaWeightHangingSolid as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
-    const IconeExercicio = LiaRunningSolid as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
-    const IconeTreino = GiWeightLiftingUp as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
-    const IconeAlimento = FaBowlFood as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
-    const IconeDieta = BiFoodMenu as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
-    const IconeHistoricoMedico = CiMedicalClipboard as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
-    const IconeLogout = TbLogout2 as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
-
     const [dadosPessoa] = useState<IPessoa | null>(authService.getUser());
-    
 
-    return(
-        <>
-            <div className={styles.sidebar}>
-                <div>
-                    <img src={avatarImg} alt='Foto do Usuário'    />            
-                </div>
-
-                <Link to="/">
-                    <IconeHome color="#fff" fontSize={24} /> Home
-                </Link>
-
-                <Link to={`/editarpessoa/${dadosPessoa?.id}`}>
-                    <IconePessoa color="#fff" fontSize={24} /> Pessoa
-                </Link>
-
-                <Link to="/peso/0">
-                    <IconePeso color="#fff" fontSize={24} /> Peso
-                </Link>
-
-                <Link to="/exercicio/0">
-                    <IconeExercicio  color="#fff" fontSize={24} /> Exercício
-                </Link>
-
-                <Link to="/treino/0">
-                    <IconeTreino  color="#fff" fontSize={24} /> Treino
-                </Link>
-
-                <Link to="/alimento/0">
-                    <IconeAlimento  color="#fff" fontSize={24} /> Alimento
-                </Link>
-
-                <Link to="/dieta/0">
-                    <IconeDieta  color="#fff" fontSize={24} /> Dieta
-                </Link>
-
-                <Link to="/historicomedico/0">
-                    <IconeHistoricoMedico color='#fff' fontSize={24} /> Histórico Médico
-                </Link>
-
-                <Link to="/logout">
-                    <IconeLogout color='#fff' fontSize={24} /> Sair
-                </Link>
+    return (
+        <aside className="fixed inset-y-0 left-0 z-40 flex w-[200px] flex-col overflow-y-auto bg-gradient-to-b from-emerald-600 to-emerald-700 text-white shadow-lg max-sm:w-full max-sm:h-[60px] max-sm:flex-row max-sm:items-center max-sm:overflow-x-auto max-sm:overflow-y-hidden">
+            <div className="max-sm:hidden">
+                <SidebarAvatar />
             </div>
-        </>
-    )
-}
+
+            <nav className="flex flex-1 flex-col pb-4 max-sm:flex-row max-sm:pb-0">
+                {sidebarNavItems.map((item) => (
+                    <SidebarNavItem
+                        key={item.label}
+                        item={item}
+                        userId={dadosPessoa?.id}
+                    />
+                ))}
+            </nav>
+        </aside>
+    );
+};
 
 export default Cabecalho;
