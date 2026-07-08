@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+.app-sidebar nav a,
+.app-sidebar nav a:hover,
+.app-sidebar nav a:focus,
+.app-sidebar nav a:active,
+.app-sidebar nav a:visited,
+.app-sidebar nav a.active,
+.app-sidebar nav a[aria-current="page"] {
+    text-decoration: none !important;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.app-sidebar nav a:hover,
+.app-sidebar nav a.active,
+.app-sidebar nav a[aria-current="page"] {
+    color: #fff;
+}

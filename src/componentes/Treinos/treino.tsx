@@ -1,80 +1,59 @@
-import { IExercicio } from "../../interfaces/exercicio/exercicio.interface";
-import { ITreinoComponente } from "../../interfaces/treino/treino-componente.interface";
-import { ITreinoResponse } from "../../interfaces/treino/treino-response.interface";
-import { ITreino } from "../../interfaces/treino/treino.interface";
-import { ITreinoState } from "../../interfaces/treino/treino-state";
+import { ITreinoComponente } from '../../interfaces/treino/treino-componente.interface';
+import { cardClass, cardTitleClass } from '../ui/styles';
 
 interface ITreinos {
-    treinosDados: ITreinoComponente,
+    treinosDados: ITreinoComponente;
 }
 
+const formatarDiaSemana = (dataFormatacao: Date): string => {
+    const data = new Date(dataFormatacao);
 
-const Treinos: React.FC<ITreinos> = ({treinosDados}) => {
+    switch (data.getDay()) {
+        case 0:
+            return 'Domingo';
+        case 1:
+            return 'Segunda-Feira';
+        case 2:
+            return 'Terça-Feira';
+        case 3:
+            return 'Quarta-Feira';
+        case 4:
+            return 'Quinta-Feira';
+        case 5:
+            return 'Sexta-Feira';
+        case 6:
+            return 'Sabado';
+        default:
+            return '';
+    }
+};
 
-    function formatarDiaSemana(dataFormatacao: Date) {
+const formatarData = (data: Date): string => {
+    return new Date(data).toLocaleDateString();
+};
 
-        dataFormatacao = new Date(dataFormatacao);
-
-        switch(dataFormatacao.getDay()) {
-            case 0:
-                return 'Domingo';
-            break;
-
-            case 1:
-                return 'Segunda-Feira';
-            break;
-
-            case 2:
-                return 'Terça-Feira';
-            break;
-
-            case 3:
-                return 'Quarta-Feira';
-            break;
-
-            case 4:
-                return 'Quinta-Feira';
-            break;
-
-            case 5:
-                return 'Sexta-Feira';
-            break;
-
-            case 6:
-                return 'Sabado';
-            break;
-        }
+const Treinos: React.FC<ITreinos> = ({ treinosDados }) => {
+    if (typeof treinosDados.dados !== 'object') {
+        return null;
     }
 
-    function formatarData(data: Date) {
-        let dataFormatada = new Date(data);
-        
-        return dataFormatada.toLocaleDateString();
-    }
-
-    return(
+    return (
         <>
-            {                
-                typeof treinosDados.dados == 'object' 
-                ?
-                    treinosDados.dados.map((d,i) => {
-                        return(
-                            <div className="col-sm-3 mb-4" aria-disabled key={i}>
-                                <div className="card">
-                                    <div className="card-body">
-                                        <h5 className="card-title">{d.exercicio.nome}</h5>  
-                                        <p>{formatarDiaSemana(d.data)} {formatarData(d.data)}</p>                                  
-                                        <label className="form-check-label">{d.treino === 'S' ? 'Feito' : 'Não Feito'}</label>
-                                    </div>
-                                </div>
-                            </div>
-                        )
-                    })
-                :
-                    ''                   
-            }
+            {treinosDados.dados.map((d, i) => (
+                <div className="mb-4 w-full sm:w-1/2 lg:w-1/4 sm:px-2" key={i}>
+                    <div className={cardClass}>
+                        <h5 className={cardTitleClass}>{d.exercicio.nome}</h5>
+                        <p className="mt-1 text-sm text-slate-600">
+                            {formatarDiaSemana(d.data)} {formatarData(d.data)}
+                        </p>
+                        <label className="mt-2 block text-sm font-medium text-slate-700">
+                            {d.treino === 'S' ? 'Feito' : 'Não Feito'}
+                        </label>
+                    </div>
+                </div>
+            ))}
         </>
-    )
-}
+    );
+};
 
 export default Treinos;

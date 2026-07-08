@@ -16,11 +16,12 @@ const SidebarNavItem = ({ item, userId }: SidebarNavItemProps): ReactElement => 
         <NavLink
             to={path}
             end={item.end}
+            style={{ textDecoration: 'none' }}
             className={({ isActive }) =>
                 [
                     'flex items-center gap-3 px-4 py-3 text-sm transition-colors',
-                    'text-white/70 hover:bg-white/10 hover:text-white',
-                    isActive ? 'bg-white/15 font-medium text-white' : '',
+                    'hover:bg-white/10',
+                    isActive ? 'active bg-white/20 font-medium' : '',
                 ].join(' ')
             }
         >

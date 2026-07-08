@@ -26,7 +26,7 @@ const HomeGuideCard = (): ReactElement => {
                     href={GUIA_ALIMENTAR_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-emerald-600 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-700"
+                    className="font-medium text-green-700 hover:text-green-800"
                 >
                     Guia Alimentar Para a População Brasileira
                 </a>{' '}

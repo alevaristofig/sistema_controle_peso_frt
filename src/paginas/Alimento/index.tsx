@@ -6,11 +6,21 @@ import { ToastContainer } from "react-toastify";
 import { RootState } from "../../redux/root-reducer";
 import { listar } from "../../redux/alimento/slice";
 
-import Cabecalho from "../../componentes/Cabecalho";
+import AppLayout from '../../componentes/Layout/AppLayout';
 import Paginacao from '../../componentes/Paginacao';
 import ModalToken from '../../componentes/Token';
-
-import styles from '../Home/Home.module.css';
+import Spinner from '../../componentes/ui/Spinner';
+import {
+    pageContainer,
+    btnSuccess,
+    btnInfo,
+    btnDanger,
+    tableWrapper,
+    tableClass,
+    tableHeadClass,
+    tableCellClass,
+    actionGroup,
+} from '../../componentes/ui/styles';
 
 const Alimento = (): ReactElement => {
 
@@ -38,7 +48,6 @@ const Alimento = (): ReactElement => {
 
     return(
         <>
-            <Cabecalho />
             {
                 modalToken
                 ?
@@ -46,43 +55,37 @@ const Alimento = (): ReactElement => {
                 :
                     <div>Não deu certo</div>
             }   
-            <div className={styles.content}>
+            <AppLayout>
                 <div>
                     <ToastContainer />
                 </div> 
-                <div className="container py-4">
-                    <div className="row">
-                        <div className="col">
-                            <Link to="/cadastroalimento" className="btn btn-success">Novo Alimento</Link>
-                        </div>                        
+                <div className={pageContainer}>
+                    <div>
+                        <Link to="/cadastroalimento" className={btnSuccess}>Novo Alimento</Link>
                     </div>
                     {
                         loading
                         ?
-                            <div className="spinner-border text-primary mt-3" role="status">
-                                <span className="visually-hidden">Loading...</span>
-                            </div>
+                            <Spinner />
                         :
                             alimentos.dados.length == 0
                             ?
-                                <div className="row mt-4">
-                                    <div className="col">
-                                        <span>Nenhuma alimento encontrado </span>                                    
-                                    </div>
+                                <div className="mt-4">
+                                    <span>Nenhuma alimento encontrado </span>                                    
                                 </div>
                             :
-                                <div className="row mt-4">
-                                    <div className="col-sm table-responsive">
-                                        <table className="table table-bordered">
+                                <div className="mt-4">
+                                    <div className={tableWrapper}>
+                                        <table className={tableClass}>
                                             <thead>
                                                 <tr>
-                                                    <th>#</th>
-                                                    <th>Nome</th>
-                                                    <th>Quantidade</th>
-                                                    <th>Calorias</th>
-                                                    <th>Data Cadastro</th>
-                                                    <th>Data Atualização</th>
-                                                    <th>#</th>                                                        
+                                                    <th className={tableHeadClass}>#</th>
+                                                    <th className={tableHeadClass}>Nome</th>
+                                                    <th className={tableHeadClass}>Quantidade</th>
+                                                    <th className={tableHeadClass}>Calorias</th>
+                                                    <th className={tableHeadClass}>Data Cadastro</th>
+                                                    <th className={tableHeadClass}>Data Atualização</th>
+                                                    <th className={tableHeadClass}>#</th>                                                        
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -90,17 +93,19 @@ const Alimento = (): ReactElement => {
                                                      alimentos.dados?.map((a,i) => {
                                                         return(
                                                             <tr key={i}>
-                                                                <td>{a.id}</td>
-                                                                <td>{a.nome}</td>
-                                                                <td>{a.quantidade}</td>
-                                                                <td>{a.calorias}</td>
-                                                                <td>{formatarData(a.dataCadastro)}</td>
-                                                                <td>{formatarData(a.dataAtualizacao)}</td>
-                                                                <td>
-                                                                    <Link to={`/editaralimento/${a.id}`} className="btn btn-info float-start me-4">Editar</Link>                                                                        
-                                                                    <button type='button' 
-                                                                            className="btn btn-danger float-start" 
-                                                                            onClick={() => apagarAlimento(a.id)}>Apagar</button>
+                                                                <td className={tableCellClass}>{a.id}</td>
+                                                                <td className={tableCellClass}>{a.nome}</td>
+                                                                <td className={tableCellClass}>{a.quantidade}</td>
+                                                                <td className={tableCellClass}>{a.calorias}</td>
+                                                                <td className={tableCellClass}>{formatarData(a.dataCadastro)}</td>
+                                                                <td className={tableCellClass}>{formatarData(a.dataAtualizacao)}</td>
+                                                                <td className={tableCellClass}>
+                                                                    <div className={actionGroup}>
+                                                                        <Link to={`/editaralimento/${a.id}`} className={btnInfo}>Editar</Link>                                                                        
+                                                                        <button type='button' 
+                                                                                className={btnDanger} 
+                                                                                onClick={() => apagarAlimento(a.id)}>Apagar</button>
+                                                                    </div>
                                                                 </td>
                                                             </tr>
                                                         )
@@ -110,7 +115,7 @@ const Alimento = (): ReactElement => {
                                             {
                                                 alimentos.paginacao.totalPages > 1
                                                 ?
-                                                    <div className='row'>
+                                                    <div className="mt-4">
                                                         <Paginacao pesos={alimentos.paginacao} url={alimentos.url}/>
                                                     </div>
                                                 :
@@ -121,7 +126,7 @@ const Alimento = (): ReactElement => {
                                 </div>
                     }
                 </div>
-            </div>
+            </AppLayout>
         </>
     )
 }

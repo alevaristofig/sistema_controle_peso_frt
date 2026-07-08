@@ -8,10 +8,11 @@ import { salvar, buscar } from "../../redux/peso/slice";
 
 import usePeso from "../../hooks/Peso/pesoHook";
 
-import Cabecalho from "../../componentes/Cabecalho";
+import AppLayout from "../../componentes/Layout/AppLayout";
 import ModalToken from '../../componentes/Token';
-
-import styles from '../Home/Home.module.css';
+import Button from '../../componentes/ui/Button';
+import Input from '../../componentes/ui/Input';
+import { formGroup, labelClass, pageContainer, requiredClass } from '../../componentes/ui/styles';
 
 const EditarPeso = (): ReactElement => {
 
@@ -90,8 +91,7 @@ const EditarPeso = (): ReactElement => {
     }
 
     return(
-        <>
-            <Cabecalho />
+        <AppLayout>
             {
                 revalidarToken
                 ?
@@ -99,57 +99,45 @@ const EditarPeso = (): ReactElement => {
                 :
                     ''
             }
-            <div className={styles.content}>
-                <div>
-                    <ToastContainer />
-                </div> 
-                <div className="container py-4">
-                    <form className="form-perfil" onSubmit={salvarPeso}>
-                        <div className="row mt-3">
-                            <div className="col">
-                                <label className="form-label">Peso</label>
-                                <label className={`form-label ${styles.obrigatorio}`}>*</label>
-                                <input 
-                                    type='text'                                     
-                                    className="form-control"   
-                                    value={pesoValor}                                                                                                                                                                                        
-                                    onChange={(e) => mascaraPeso(e.target.value)} 
-                                    onBlur={(e) => calcularImc(e.target.value)}
-                                    required
-                                />    
-                            </div>
-                        </div>
-                        <div className="row mt-3">
-                            <div className="col">
-                                <label className="form-label">Imc</label>
-                                <label className="form-label obrigatorio">*</label>
-                                <input 
-                                    type="text" 
-                                    className="form-control"
-                                    value={imc}                                    
-                                    required />                                
-                            </div>
-                        </div>
-                        <div className="row mt-3">
-                            <div className="col">
-                                <label className="form-label">Data</label>
-                                <label className="form-label obrigatorio">*</label>                                
-                                <input 
-                                    type="date"  
-                                    className="form-control"
-                                    value={dataCadastro}
-                                    onChange={ e => setDataCadastro(e.target.value)}/>                            
-                            </div>
-                        </div>
-                        <div className="row mt-3">
-                            <div className="col">
-                                <button type="submit" className="btn btn-primary">Cadastrar</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
+            <div className={pageContainer}>
+                <ToastContainer />
+                <form onSubmit={salvarPeso}>
+                    <div className={formGroup}>
+                        <label className={labelClass}>
+                            Peso<span className={requiredClass}>*</span>
+                        </label>
+                        <Input 
+                            type='text'   
+                            value={pesoValor}                                                                                                                                                                                        
+                            onChange={(e) => mascaraPeso(e.target.value)} 
+                            onBlur={(e) => calcularImc(e.target.value)}
+                            required
+                        />    
+                    </div>
+                    <div className={formGroup}>
+                        <label className={labelClass}>
+                            Imc<span className={requiredClass}>*</span>
+                        </label>
+                        <Input 
+                            type="text"
+                            value={imc}                                    
+                            required />                                
+                    </div>
+                    <div className={formGroup}>
+                        <label className={labelClass}>
+                            Data<span className={requiredClass}>*</span>
+                        </label>
+                        <Input 
+                            type="date"
+                            value={dataCadastro}
+                            onChange={ e => setDataCadastro(e.target.value)}/>                            
+                    </div>
+                    <div className={formGroup}>
+                        <Button type="submit" variant="primary">Cadastrar</Button>
+                    </div>
+                </form>
             </div>
-        </>
+        </AppLayout>
     )
 }
 

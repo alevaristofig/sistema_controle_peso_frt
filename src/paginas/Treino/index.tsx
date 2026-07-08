@@ -8,11 +8,9 @@ import { listar } from "../../redux/treino/slice";
 import { listarSemPaginacao } from "../../redux/exercicio/slice";
 
 import Treinos from "../../componentes/Treinos/treino";
-
-import Cabecalho from "../../componentes/Cabecalho";
-import Titulo from "../../componentes/Titulo";
-
-import styles from '../Home/Home.module.css';
+import AppLayout from "../../componentes/Layout/AppLayout";
+import Spinner from "../../componentes/ui/Spinner";
+import { pageContainer, cardClass, cardTitleClass, labelClass } from "../../componentes/ui/styles";
 import { ITreinoComponente } from "../../interfaces/treino/treino-componente.interface";
 
 const Treino = (): ReactElement => {
@@ -100,68 +98,61 @@ const Treino = (): ReactElement => {
     }
 
     return(
-        <>
-             <Cabecalho />
-             <div className={styles.content}>
-                <div>
-                    <ToastContainer />
-                </div>                             
-                <div className="container py-4">
-                    {
-                        loading
-                        ?
-                            <div className="spinner-border text-primary mt-3" role="status">
-                                <span className="visually-hidden">Loading...</span>
+        <AppLayout>
+            <div>
+                <ToastContainer />
+            </div>
+            <div className={pageContainer}>
+                {
+                    loading
+                    ?
+                        <Spinner />
+                    :
+                        <div className="flex flex-wrap">
+                            <Treinos treinosDados={treinos} />
+                        </div>
+                }
+                {
+                    exerciciosSemPaginacao.length === 0
+                    ?
+                        <div className="mt-4 flex flex-wrap">
+                            <div className="w-full">
+                                <span>Nenhum exercício encontrado </span>
                             </div>
-                        :
-                            <div className='row'>                                
-                              <Treinos treinosDados={treinos} />                                                               
-                            </div>
-                    }
-                    {
-                        exerciciosSemPaginacao.length === 0
-                        ?
-                            <div className="row mt-4">
-                                <div className="col">
-                                    <span>Nenhum exercício encontrado </span>                                    
-                                </div>
-                            </div>
-                        :
-                            <>
-                                <form method='post' onSubmit={registrarTreino}>
-                                    <div className="row">
-                                        {
-                                            exerciciosSemPaginacao.map((e,i) => {     
-                                                if(mostrarDivTreino() === -1) {                                                                                                                                       
-                                                        return(                                                                                                       
-                                                            <div className="col-sm-3 mb-4" key={i}>
-                                                                <div className="card">
-                                                                    <div className="card-body">
-                                                                        <h5 className="card-title">{e.nome}</h5>  
-                                                                        <p>{diaSemana} - {data}</p>                                  
-                                                                        <div className="form-check form-switch">
-                                                                            <input 
-                                                                                className="form-check-input" 
-                                                                                type="checkbox"
-                                                                                value={e.id}                                                                             
-                                                                                onChange={(e) => registrarValoresTreino}                                                                            
-                                                                            />
-                                                                            <label className="form-check-label">Feito</label>
-                                                                        </div>
-                                                                    </div>
+                        </div>
+                    :
+                        <>
+                            <form method='post' onSubmit={registrarTreino}>
+                                <div className="flex flex-wrap">
+                                    {
+                                        exerciciosSemPaginacao.map((e,i) => {     
+                                            if(mostrarDivTreino() === -1) {                                                                                                                                       
+                                                    return(                                                                                                       
+                                                        <div className="mb-4 w-full sm:w-1/2 lg:w-1/4 sm:px-2" key={i}>
+                                                            <div className={cardClass}>
+                                                                <h5 className={cardTitleClass}>{e.nome}</h5>
+                                                                <p className="mt-1 text-sm text-slate-600">{diaSemana} - {data}</p>
+                                                                <div className="mt-2 flex items-center gap-2">
+                                                                    <input
+                                                                        className="h-4 w-4 rounded border-slate-300 text-green-700 focus:ring-green-500"
+                                                                        type="checkbox"
+                                                                        value={e.id}
+                                                                        onChange={(e) => registrarValoresTreino}
+                                                                    />
+                                                                    <label className={labelClass}>Feito</label>
                                                                 </div>
-                                                            </div>                                                
-                                                        )  
-                                                    }                                          
-                                                })
-                                        }
-                                    </div>                                    
-                                </form>
-                            </>
-                    }
-                </div>
-             </div>
-        </>
+                                                            </div>
+                                                        </div>
+                                                    )  
+                                                }                                          
+                                            })
+                                    }
+                                </div>
+                            </form>
+                        </>
+                }
+            </div>
+        </AppLayout>
     )
 }
 

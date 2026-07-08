@@ -12,7 +12,7 @@ type HomeSectionHeaderProps = {
 const HomeSectionHeader = ({
     icon: Icon,
     title,
-    iconBgClass = 'bg-emerald-100 text-emerald-600',
+    iconBgClass = 'bg-green-100 text-green-700',
     action,
 }: HomeSectionHeaderProps): ReactElement => {
     return (

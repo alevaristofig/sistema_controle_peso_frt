@@ -7,9 +7,10 @@ import { atualizar } from "../../redux/pessoa/slice";
 
 import usePessoa from "../../hooks/Pessoa/pessoaHook";
 
-import Cabecalho from "../../componentes/Cabecalho";
-
-import styles from '../Home/Home.module.css';
+import AppLayout from "../../componentes/Layout/AppLayout";
+import Button from '../../componentes/ui/Button';
+import Input from '../../componentes/ui/Input';
+import { formGroup, labelClass, pageContainer, requiredClass } from '../../componentes/ui/styles';
 
 const EditarPessoa = (): ReactElement => {
 
@@ -68,96 +69,78 @@ const EditarPessoa = (): ReactElement => {
     }
 
     return(
-        <>
-            <Cabecalho />
-            <div className={styles.content}>                
-                {
-                    buscarError
-                    ?
-                        <div className="container py-4">
-                            <div className="col">
-                                Não foi possível carregar os dados   
-                            </div>                                                                     
-                        </div>
-                    :
-
-                        <div className="container py-4">
-                            <form className="form-perfil" onSubmit={atualizarDados}>
-                                <div className="row mt-3">
-                                    <div className="col">
-                                        <label className="form-label me-2">Nome</label>
-                                        <label className="form-label text-danger">*</label>
-                                        <input 
-                                            type="text" 
-                                            className="form-control"                                    
-                                            defaultValue={nome}
-                                            onChange={(e) => setNome(e.target.value)} 
-                                            required
-                                        /> 
-                                    </div>
-                                </div>
-                                <div className="row mt-3">
-                                    <div className="col">
-                                        <label className="form-label me-2">E-mail</label>
-                                        <label className="form-label text-danger">*</label>
-                                        <input 
-                                            type="text" 
-                                            className="form-control"
-                                            defaultValue={email}
-                                            onChange={(e) => setEmail(e.target.value)} 
-                                            required
-                                        /> 
-                                    </div>
-                                </div>
-                                <div className="row mt-3">
-                                    <div className="col">
-                                        <label className="form-label me-2">Altura</label>
-                                        <label className="form-label text-danger">*</label>
-                                        <input 
-                                            type="text" 
-                                            className="form-control"
-                                            defaultValue={altura}
-                                            onChange={(e) => setAltura(parseInt(e.target.value))} 
-                                            required
-                                        />  
-                                    </div>
-                                </div>
-                                <div className="row mt-3">
-                                    <div className="col">
-                                        <label className="form-label me-2">Endereço</label>
-                                        <label className="form-label text-danger">*</label>
-                                        <input 
-                                            type="text" 
-                                            className="form-control"
-                                            defaultValue={endereco}
-                                            onChange={(e) => setEndereco(e.target.value)} 
-                                            required
-                                        />
-                                    </div>
-                                </div>
-                                <div className="row mt-3">
-                                    <div className="col">
-                                        <label className="form-label me-2">Senha</label>
-                                        <label className="form-label text-danger">*</label>
-                                        <input 
-                                            type="password" 
-                                            className="form-control"
-                                            defaultValue={senha}
-                                            onChange={(e) => setSenha(e.target.value)} 
-                                            required
-                                        />
-                                    </div>
-                                </div>
-                                <div className="row mt-3">
-                                    <div className="col">
-                                        <button type="submit" className="btn btn-primary">Atualizar</button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                }
-            </div>
-        </>
+        <AppLayout>
+            {
+                buscarError
+                ?
+                    <div className={pageContainer}>
+                        Não foi possível carregar os dados
+                    </div>
+                :
+                    <div className={pageContainer}>
+                        <form onSubmit={atualizarDados}>
+                            <div className={formGroup}>
+                                <label className={labelClass}>
+                                    Nome<span className={requiredClass}>*</span>
+                                </label>
+                                <Input 
+                                    type="text"                                    
+                                    defaultValue={nome}
+                                    onChange={(e) => setNome(e.target.value)} 
+                                    required
+                                /> 
+                            </div>
+                            <div className={formGroup}>
+                                <label className={labelClass}>
+                                    E-mail<span className={requiredClass}>*</span>
+                                </label>
+                                <Input 
+                                    type="text"
+                                    defaultValue={email}
+                                    onChange={(e) => setEmail(e.target.value)} 
+                                    required
+                                /> 
+                            </div>
+                            <div className={formGroup}>
+                                <label className={labelClass}>
+                                    Altura<span className={requiredClass}>*</span>
+                                </label>
+                                <Input 
+                                    type="text"
+                                    defaultValue={altura}
+                                    onChange={(e) => setAltura(parseInt(e.target.value))} 
+                                    required
+                                />  
+                            </div>
+                            <div className={formGroup}>
+                                <label className={labelClass}>
+                                    Endereço<span className={requiredClass}>*</span>
+                                </label>
+                                <Input 
+                                    type="text"
+                                    defaultValue={endereco}
+                                    onChange={(e) => setEndereco(e.target.value)} 
+                                    required
+                                />
+                            </div>
+                            <div className={formGroup}>
+                                <label className={labelClass}>
+                                    Senha<span className={requiredClass}>*</span>
+                                </label>
+                                <Input 
+                                    type="password"
+                                    defaultValue={senha}
+                                    onChange={(e) => setSenha(e.target.value)} 
+                                    required
+                                />
+                            </div>
+                            <div className={formGroup}>
+                                <Button type="submit" variant="primary">Atualizar</Button>
+                            </div>
+                        </form>
+                    </div>
+            }
+        </AppLayout>
     )
 }
 

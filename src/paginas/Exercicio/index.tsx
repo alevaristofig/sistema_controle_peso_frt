@@ -6,11 +6,19 @@ import { ToastContainer } from "react-toastify";
 import { RootState } from "../../redux/root-reducer";
 import { listar } from "../../redux/exercicio/slice";
 
-import Cabecalho from "../../componentes/Cabecalho";
+import AppLayout from '../../componentes/Layout/AppLayout';
 import Titulo from "../../componentes/Titulo";
 import Paginacao from '../../componentes/Paginacao';
-
-import styles from '../Home/Home.module.css';
+import {
+    pageContainer,
+    btnInfo,
+    btnDanger,
+    tableWrapper,
+    tableClass,
+    tableHeadClass,
+    tableCellClass,
+    actionGroup,
+} from '../../componentes/ui/styles';
 
 const Exercicio = (): ReactElement => {
 
@@ -37,76 +45,71 @@ const Exercicio = (): ReactElement => {
     }
 
     return(
-        <>
-            <Cabecalho />
-            <div className={styles.content}>
-                <div>
-                    <ToastContainer />
-                </div> 
-                <div className="container py-4">
-                    {
-                        exercicios.dados.length === 0 
-                        ?
-                            <div className="row mt-4">
-                                <div className="col">
-                                    <span>Nenhum exercício encontrado</span>                                    
-                                </div>
-                            </div>
-                        :
-                            <div className="row mt-4">
-                                <div className="col-sm table-responsive">
-                                    <table className="table table-bordered">
-                                        <thead>
-                                            <tr>
-                                                <th>#</th>
-                                                <th>Nome</th>
-                                                <th>Frequência</th>
-                                                <th>Tempo</th>
-                                                <th>Data Cadastro</th>
-                                                <th>Data Atualização</th>
-                                                <th>#</th>                                                        
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {
-                                                exercicios.dados.map((m,i) => {
-                                                    return(
-                                                        <tr key={i}>
-                                                            <td>{m.id}</td>
-                                                            <td>{m.nome}</td>
-                                                            <td>{m.frequencia}</td>
-                                                            <td>{m.tempo}</td>
-                                                            <td>{formatarData(m.dataCadastro)}</td>
-                                                            <td>{formatarData(m.dataAtualizacao)}</td>
-                                                            <td>
-                                                            <td>
-                                                                <Link to={`/editarexercicio/${m.id}`} className="btn btn-info float-start me-4">Editar</Link>                                                                        
+        <AppLayout>
+            <div>
+                <ToastContainer />
+            </div> 
+            <div className={pageContainer}>
+                {
+                    exercicios.dados.length === 0 
+                    ?
+                        <div className="mt-4">
+                            <span>Nenhum exercício encontrado</span>                                    
+                        </div>
+                    :
+                        <div className="mt-4">
+                            <div className={tableWrapper}>
+                                <table className={tableClass}>
+                                    <thead>
+                                        <tr>
+                                            <th className={tableHeadClass}>#</th>
+                                            <th className={tableHeadClass}>Nome</th>
+                                            <th className={tableHeadClass}>Frequência</th>
+                                            <th className={tableHeadClass}>Tempo</th>
+                                            <th className={tableHeadClass}>Data Cadastro</th>
+                                            <th className={tableHeadClass}>Data Atualização</th>
+                                            <th className={tableHeadClass}>#</th>                                                        
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {
+                                            exercicios.dados.map((m,i) => {
+                                                return(
+                                                    <tr key={i}>
+                                                        <td className={tableCellClass}>{m.id}</td>
+                                                        <td className={tableCellClass}>{m.nome}</td>
+                                                        <td className={tableCellClass}>{m.frequencia}</td>
+                                                        <td className={tableCellClass}>{m.tempo}</td>
+                                                        <td className={tableCellClass}>{formatarData(m.dataCadastro)}</td>
+                                                        <td className={tableCellClass}>{formatarData(m.dataAtualizacao)}</td>
+                                                        <td className={tableCellClass}>
+                                                            <div className={actionGroup}>
+                                                                <Link to={`/editarexercicio/${m.id}`} className={btnInfo}>Editar</Link>                                                                        
                                                                 <button type='button' 
-                                                                        className="btn btn-danger float-start" 
+                                                                        className={btnDanger} 
                                                                         onClick={() => removerExercicio(m.id)}>Apagar</button>
-                                                            </td>
-                                                            </td>
-                                                        </tr>
-                                                    )
-                                                })
-                                            }
-                                        </tbody>
-                                    </table>
-                                    {
-                                        exercicios.paginacao.totalPages > 1
-                                        ?
-                                            <div className='row'>
-                                                <Paginacao pesos={exercicios.paginacao} url={exercicios.url}/>
-                                            </div>
-                                        :
-                                            ''
-                                    }
-                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                )
+                                            })
+                                        }
+                                    </tbody>
+                                </table>
                             </div>
-                    }
-                </div>
+                            {
+                                exercicios.paginacao.totalPages > 1
+                                ?
+                                    <div className="mt-4">
+                                        <Paginacao pesos={exercicios.paginacao} url={exercicios.url}/>
+                                    </div>
+                                :
+                                    ''
+                            }
+                        </div>
+                }
             </div>
-        </>
+        </AppLayout>
     )
 }
 

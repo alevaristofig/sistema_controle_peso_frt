@@ -7,8 +7,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from "../../redux/root-reducer";
 import { buscar, atualizar } from "../../redux/exercicio/slice";
 
-import Cabecalho from "../../componentes/Cabecalho";
+import AppLayout from "../../componentes/Layout/AppLayout";
 import ModalToken from '../../componentes/Token';
+import Button from '../../componentes/ui/Button';
+import Input from '../../componentes/ui/Input';
+import { formGroup, labelClass, pageContainer, requiredClass } from '../../componentes/ui/styles';
 
 
 const EditarExercicio = (): ReactElement => {
@@ -58,8 +61,7 @@ const EditarExercicio = (): ReactElement => {
     }
 
     return (
-        <div>
-            <Cabecalho />
+        <AppLayout>
             {
                 modalToken
                 ?
@@ -67,63 +69,51 @@ const EditarExercicio = (): ReactElement => {
                 :
                     ''
             }
-            <div className="content">
-                <div>
-                    <ToastContainer />
-                </div>
-                <div className="container py-4">
-                    <form className="form-perfil" onSubmit={salvarDados}>
-                        <div className="row mt-3">
-                            <div className="col">
-                                <label className="form-label">Nome</label>
-                                <label className="form-label obrigatorio">*</label>
-                                <input
-                                    type='text'
-                                    className="form-control"
-                                    value={nome}
-                                    onChange={(e) => setNome(e.target.value)}
-                                    required
-                                />
-                            </div>
-                        </div>
+            <div className={pageContainer}>
+                <ToastContainer />
+                <form onSubmit={salvarDados}>
+                    <div className={formGroup}>
+                        <label className={labelClass}>
+                            Nome<span className={requiredClass}>*</span>
+                        </label>
+                        <Input
+                            type='text'
+                            value={nome}
+                            onChange={(e) => setNome(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                        <div className="row mt-3">
-                            <div className="col">
-                                <label className="form-label">Frequência(em dias)</label>
-                                <label className="form-label obrigatorio">*</label>
-                                <input
-                                    type='text'
-                                    className="form-control"
-                                    value={frequencia}
-                                    onChange={(e) => setFrequencia(e.target.value)}
-                                    required
-                                />
-                            </div>
-                        </div>
+                    <div className={formGroup}>
+                        <label className={labelClass}>
+                            Frequência(em dias)<span className={requiredClass}>*</span>
+                        </label>
+                        <Input
+                            type='text'
+                            value={frequencia}
+                            onChange={(e) => setFrequencia(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                        <div className="row mt-3">
-                            <div className="col">
-                                <label className="form-label">Tempo(em minutos)</label>
-                                <label className="form-label obrigatorio">*</label>
-                                <input
-                                    type='text'
-                                    className="form-control"
-                                    value={tempo}
-                                    onChange={(e) => setTempo(e.target.value)}
-                                    required
-                                />
-                            </div>
-                        </div>
+                    <div className={formGroup}>
+                        <label className={labelClass}>
+                            Tempo(em minutos)<span className={requiredClass}>*</span>
+                        </label>
+                        <Input
+                            type='text'
+                            value={tempo}
+                            onChange={(e) => setTempo(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                        <div className="row mt-3">
-                            <div className="col">
-                                <button type="submit" className="btn btn-primary">Atualizar</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
+                    <div className={formGroup}>
+                        <Button type="submit" variant="primary">Atualizar</Button>
+                    </div>
+                </form>
             </div>
-        </div>
+        </AppLayout>
     )
 }
 

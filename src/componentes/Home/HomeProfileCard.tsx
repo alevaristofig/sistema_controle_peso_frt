@@ -24,7 +24,7 @@ const HomeProfileCard = ({
             <HomeSectionHeader
                 icon={VscPerson as SvgIconComponent}
                 title="Perfil"
-                iconBgClass="bg-blue-100 text-blue-600"
+                iconBgClass="bg-green-100 text-green-700"
                 action={
                     pessoaId ? (
                         <HomeActionLink to={`/editarpessoa/${pessoaId}`} variant="outline">

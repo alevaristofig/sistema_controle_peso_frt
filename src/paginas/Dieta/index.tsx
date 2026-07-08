@@ -6,11 +6,20 @@ import { ToastContainer } from "react-toastify";
 import { RootState } from "../../redux/root-reducer";
 import { listar } from "../../redux/dieta/slice";
 
-
-import Cabecalho from "../../componentes/Cabecalho";
+import AppLayout from '../../componentes/Layout/AppLayout';
 import Paginacao from '../../componentes/Paginacao';
-
-import styles from '../Home/Home.module.css';
+import Spinner from '../../componentes/ui/Spinner';
+import {
+    pageContainer,
+    btnSuccess,
+    btnInfo,
+    btnDanger,
+    tableWrapper,
+    tableClass,
+    tableHeadClass,
+    tableCellClass,
+    actionGroup,
+} from '../../componentes/ui/styles';
 import { IDietaResponse } from "../../interfaces/dieta/dieta-response.interface";
 
 const Dieta = (): ReactElement => {
@@ -39,81 +48,74 @@ const Dieta = (): ReactElement => {
     }
 
     return(
-        <>
-            <Cabecalho />
-            <div className={styles.content}>
+        <AppLayout>
+            <div>
+                <ToastContainer />
+            </div> 
+            <div className={pageContainer}>
                 <div>
-                    <ToastContainer />
-                </div> 
-                <div className="container py-4">
-                    <div className="row">
-                        <div className="col">
-                            <Link to="/cadastrodieta" className="btn btn-success">Nova Dieta</Link>
-                        </div>
-                    </div>
-                    {
-                        loading
+                    <Link to="/cadastrodieta" className={btnSuccess}>Nova Dieta</Link>
+                </div>
+                {
+                    loading
+                    ?
+                        <Spinner />
+                    :
+                        dietas.dados.length == 0
                         ?
-                            <div className="spinner-border text-primary mt-3" role="status">
-                                <span className="visually-hidden">Loading...</span>
+                            <div className="mt-4">
+                                <span>Nenhuma alimento encontrado </span>                                    
                             </div>
                         :
-                            dietas.dados.length == 0
-                            ?
-                                <div className="row mt-4">
-                                    <div className="col">
-                                        <span>Nenhuma alimento encontrado </span>                                    
-                                    </div>
-                                </div>
-                            :
-                                <div className="row mt-4">
-                                    <div className="col-sm table-responsive">
-                                        <table className="table table-bordered">
-                                            <thead>
-                                                <tr>
-                                                    <th scope="col">#</th>                                     
-                                                    <th scope="col">Nome</th>
-                                                    <th scope="col">Data Cadastro</th>
-                                                    <th scope="col">Data Atualização</th>
-                                                    <th scope="col">Ações</th> 
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {
-                                                    dietas.dados?.map((d,i) => {
-                                                        return(
-                                                            <tr key={i}>  
-                                                                <td>{d.id}</td>                                                              
-                                                                <td>{d.nome}</td>
-                                                                <td>{formatarData(d.dataCadastro)}</td>
-                                                                <td>{formatarData(d.dataAtualizacao)}</td>
-                                                                <td>
-                                                                    <Link to={`/editardieta/${d.id}`} className="btn btn-info float-start me-4">Editar</Link>                                                                        
+                            <div className="mt-4">
+                                <div className={tableWrapper}>
+                                    <table className={tableClass}>
+                                        <thead>
+                                            <tr>
+                                                <th className={tableHeadClass} scope="col">#</th>                                     
+                                                <th className={tableHeadClass} scope="col">Nome</th>
+                                                <th className={tableHeadClass} scope="col">Data Cadastro</th>
+                                                <th className={tableHeadClass} scope="col">Data Atualização</th>
+                                                <th className={tableHeadClass} scope="col">Ações</th> 
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {
+                                                dietas.dados?.map((d,i) => {
+                                                    return(
+                                                        <tr key={i}>  
+                                                            <td className={tableCellClass}>{d.id}</td>                                                              
+                                                            <td className={tableCellClass}>{d.nome}</td>
+                                                            <td className={tableCellClass}>{formatarData(d.dataCadastro)}</td>
+                                                            <td className={tableCellClass}>{formatarData(d.dataAtualizacao)}</td>
+                                                            <td className={tableCellClass}>
+                                                                <div className={actionGroup}>
+                                                                    <Link to={`/editardieta/${d.id}`} className={btnInfo}>Editar</Link>                                                                        
                                                                     <button type='button' 
-                                                                        className="btn btn-danger float-start" 
+                                                                        className={btnDanger} 
                                                                         onClick={() => apagarDieta(d.id)}>Apagar</button>
-                                                                </td>
-                                                            </tr>
-                                                        )
-                                                    })
-                                                }
-                                            </tbody>
-                                        </table>
-                                        {
-                                            dietas.paginacao.totalPages > 1
-                                            ?
-                                                <div className='row'>
-                                                    <Paginacao pesos={dietas.paginacao} url={dietas.url}/>
-                                                </div>
-                                            :
-                                                ''
-                                        }
-                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    )
+                                                })
+                                            }
+                                        </tbody>
+                                    </table>
                                 </div>
-                    }
-                </div>
-             </div>
-        </>
+                                {
+                                    dietas.paginacao.totalPages > 1
+                                    ?
+                                        <div className="mt-4">
+                                            <Paginacao pesos={dietas.paginacao} url={dietas.url}/>
+                                        </div>
+                                    :
+                                        ''
+                                }
+                            </div>
+                }
+            </div>
+        </AppLayout>
     )
 }
 
