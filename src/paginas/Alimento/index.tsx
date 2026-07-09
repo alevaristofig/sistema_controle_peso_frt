@@ -53,7 +53,7 @@ const Alimento = (): ReactElement => {
                 ?
                     <ModalToken />
                 :
-                    <div>Não deu certo</div>
+                    ''
             }   
             <AppLayout>
                 <div>

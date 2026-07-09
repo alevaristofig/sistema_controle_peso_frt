@@ -16,7 +16,7 @@ export const treinoSlice = createSlice({
     name: 'treino',
     initialState,
     reducers: {
-        listar: (state,action) => {
+        listar: (state,action) => {            
             state.loading = true;            
         },
         listarSucesso: (state,action) => {

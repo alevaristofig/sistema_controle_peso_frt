@@ -28,9 +28,6 @@ const Treino = (): ReactElement => {
     const [diaSemana,setDiaSemana] = useState<string>('');
 
     useEffect(() => {
-        if(sessionStorage.getItem('token') == null) {           
-            navigate('/login');
-        }
     
         let dataAtual = new Date();
 

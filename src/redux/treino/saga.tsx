@@ -5,6 +5,8 @@ import { revalidarToken, listarSucesso, listarError } from './slice';
 
 import axios, { AxiosResponse } from 'axios';
 
+import { authService } from '../../service/auth';
+
 import { ISessaoTreino } from '../../interfaces/sessao/sessao-treino.interface';
 import { ITreinoResponse } from '../../interfaces/treino/treino-response.interface';
 
@@ -16,11 +18,12 @@ const setUrl: ISessaoTreino = {
 function* listar(action: AnyAction): Generator<any, void, AxiosResponse<ITreinoResponse>> {
     try {
 
-        let urls = setUrl;   
+       let url = authService.getUrls(); 
+       let dadosPessoa = authService.getUser();  
 
-        const response = yield call(axios.get,`${urls.url.pessoaexercicio.href}/${urls.pessoa.id}?page=${action.payload.page}`,{
+        const response = yield call(axios.get,`${url?.pessoaexercicio.href}/${dadosPessoa?.id}?page=${action.payload.page}`,{
             headers: {
-                "Authorization": `Bearer ${sessionStorage.getItem('token')}`
+                "Authorization": `Bearer ${authService.getToken()}`
             }
         });
 
