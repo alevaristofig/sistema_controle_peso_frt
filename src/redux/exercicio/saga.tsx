@@ -48,11 +48,12 @@ function* listar(action: AnyAction): Generator<any, void, AxiosResponse<IExercic
 function* listarSemPaginacao() {
     try {
 
-        let urls = setUrl; 
+        let url = authService.getUrls();
+        let dadosPessoa = authService.getUser(); 
 
-        const response: AxiosResponse<IExercicioResponse>= yield call(axios.get,`${urls.url.exercicios.href}/${urls.listarexercicios}/${urls.pessoa.id}`,{
+        const response: AxiosResponse<IExercicioResponse>= yield call(axios.get,`${url?.exercicios.href}/listarexercicios/${dadosPessoa?.id}`,{
                             headers: {
-                                "Authorization": `Bearer ${sessionStorage.getItem('token')}` ,
+                                "Authorization": `Bearer ${authService.getToken()}` ,
                             }
         });
 
