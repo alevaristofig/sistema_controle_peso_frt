@@ -20,54 +20,55 @@ const CadastroPeso = (): ReactElement => {
 
     const dispatch = useDispatch();
 
-    const [pesoValor,setPesoValor] = useState<number>(0.00);
+    const [pesoValor,setPesoValor] = useState('');
     const [imc,setImc] = useState<number>(0.00);
     const [dataCadastro,setDataCadastro] = useState('');
     const [dataAtualizacao,setDataAtualizacao] = useState<string>("");
 
-    const { formatarPeso } = usePeso();
+    const { formatarPeso, formatarPesoInput } = usePeso();
 
-    const mascaraPeso = (peso: string): void => {  
-
-       const formatador = new Intl.NumberFormat('pt-BR', {
-            style: 'unit',
-            unit: 'kilogram',
-            maximumFractionDigits: 2,
-        });
+    const mascaraPeso = (peso: string): void => {
+        setPesoValor(formatarPesoInput(peso));
     }
 
-    const calcularImc = (peso: string): void => {
-        let pesoAux = parseFloat(peso);
-        let imcValor =  pesoAux / (1.70 * 1.70);       
-
+    const calcularImc = (): void => {
+        const pesoNumerico = formatarPeso(pesoValor);
+        const imcValor = pesoNumerico / (1.70 * 1.70);
         setImc(parseFloat(imcValor.toFixed(2)));
     }
+
+    const montarDataCadastro = (data: string): string => {
+        const agora = new Date();
+        const [ano, mes, dia] = data.split('-').map(Number);
+        const dataCompleta = new Date(
+            ano,
+            mes - 1,
+            dia,
+            agora.getHours(),
+            agora.getMinutes(),
+            agora.getSeconds()
+        );
+
+        return dataCompleta.toISOString();
+    };
 
     const salvarPeso = (e: React.ChangeEvent<HTMLFormElement>): void => {
         e.preventDefault();
 
-        let dataBanco = dataCadastro.split('/');
-        let dataAtual = new Date();
-
-        let dataCadastroBanco = new Date(dataBanco[2]+'-'+dataBanco[1]+'-'
-                                    +dataBanco[0]
-                                    +`T${dataAtual.toLocaleTimeString()}`);
-
-        let dados = {
-            'valor': pesoValor,
+        const dados = {
+            'valor': formatarPeso(pesoValor),
             'imc': imc,
-            'dataCadastro': dataCadastroBanco.toISOString(),
+            'dataCadastro': montarDataCadastro(dataCadastro),
             'dataAtualizacao': dataAtualizacao,            
-        }
+        };
         
         dispatch(salvar({
             dados
         }));
         
-        setPesoValor(0.00);
+        setPesoValor('');
         setImc(0.00);
         setDataCadastro('');
-        //inputRef.current.setInputValue(); 
     }
 
     return(
@@ -80,9 +81,11 @@ const CadastroPeso = (): ReactElement => {
                             Peso<span className={requiredClass}>*</span>
                         </label>
                         <Input 
-                            type='text'                                                                                                                                                                                           
+                            type='text'
+                            value={pesoValor}
                             onChange={(e) => mascaraPeso(e.target.value)} 
-                            onBlur={(e) => calcularImc(e.target.value)}
+                            onBlur={calcularImc}
+                            inputMode="decimal"
                             required
                         />    
                     </div>

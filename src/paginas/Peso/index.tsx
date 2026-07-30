@@ -33,13 +33,14 @@ const Peso = (): ReactElement => {
 
     useEffect(() => {
         dispatch(listar({
-            'page': page
+            'page': Math.max(0, Number(page) - 1)
         }));
+    }, [page, dispatch]);
 
+    useEffect(() => {
         dispatch(buscarPrimeiroPeso());
         dispatch(buscarUltimoPeso());
-
-    },[]);
+    }, [dispatch]);
 
     const formatarData = (dataFormatada: Date): string => {
         let data = new Date(dataFormatada);
@@ -49,7 +50,8 @@ const Peso = (): ReactElement => {
 
     const apagarPeso = (id: number): void => {
         dispatch(apagar({
-            "id": id
+            "id": id,
+            "page": Math.max(0, Number(page) - 1)
         }));
     }
 
@@ -78,21 +80,19 @@ const Peso = (): ReactElement => {
                                 <div className={tableWrapper}>
                                     <table className={tableClass}>
                                         <thead>
-                                            <tr>
-                                                <th className={tableHeadClass}>#</th>
+                                            <tr>                                                
                                                 <th className={tableHeadClass}>Peso</th>
                                                 <th className={tableHeadClass}>Imc</th>
                                                 <th className={tableHeadClass}>Data</th>
                                                 <th className={tableHeadClass}>Diferença Peso</th>
-                                                <th className={tableHeadClass}>#</th>                                                        
+                                                <th className={tableHeadClass}>Ações</th>                                                        
                                             </tr>
                                         </thead>
                                         <tbody>
                                             {
                                                 pesos.dados.map((m,i) => {
                                                     return(
-                                                        <tr key={i}>
-                                                            <td className={tableCellClass}>{m.id}</td>
+                                                        <tr key={i}>                                                            
                                                             <td className={tableCellClass}>{m.valor}</td>
                                                             <td className={tableCellClass}>{m.imc}</td>
                                                             <td className={tableCellClass}>{formatarData(m.dataCadastro)}</td>
@@ -117,8 +117,9 @@ const Peso = (): ReactElement => {
                                                                 <div className={actionGroup}>
                                                                     <Link to={`/editarpeso/${m.id}`} className={btnInfo}>Editar</Link>
                                                                     <button type='button' 
-                                                                                    className={btnDanger} 
-                                                                                    onClick={() => apagarPeso(m.id)}>
+                                                                        className={`${btnDanger} cursor-pointer`}
+                                                                        onClick={() => apagarPeso(m.id)}
+                                                                    >
                                                                         Apagar
                                                                     </button>
                                                                 </div>                                                                        

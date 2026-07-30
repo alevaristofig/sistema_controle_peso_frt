@@ -19,11 +19,11 @@ export type SidebarNavItemConfig = {
 export const sidebarNavItems: SidebarNavItemConfig[] = [
     { label: 'Home', icon: FiHome as SvgIconComponent, getPath: () => '/', end: true },
     { label: 'Pessoa', icon: VscPerson as SvgIconComponent, getPath: (userId) => `/editarpessoa/${userId}` },
-    { label: 'Peso', icon: LiaWeightHangingSolid as SvgIconComponent, getPath: () => '/peso/0' },
-    { label: 'Exercício', icon: LiaRunningSolid as SvgIconComponent, getPath: () => '/exercicio/0' },
-    { label: 'Treino', icon: GiWeightLiftingUp as SvgIconComponent, getPath: () => '/treino/0' },
-    { label: 'Alimento', icon: FaBowlFood as SvgIconComponent, getPath: () => '/alimento/0' },
-    { label: 'Dieta', icon: BiFoodMenu as SvgIconComponent, getPath: () => '/dieta/0' },
-    { label: 'Histórico Médico', icon: CiMedicalClipboard as SvgIconComponent, getPath: () => '/historicomedico/0' },
+    { label: 'Peso', icon: LiaWeightHangingSolid as SvgIconComponent, getPath: () => '/peso/1' },
+    { label: 'Exercício', icon: LiaRunningSolid as SvgIconComponent, getPath: () => '/exercicio/1' },
+    { label: 'Treino', icon: GiWeightLiftingUp as SvgIconComponent, getPath: () => '/treino/1' },
+    { label: 'Alimento', icon: FaBowlFood as SvgIconComponent, getPath: () => '/alimento/1' },
+    { label: 'Dieta', icon: BiFoodMenu as SvgIconComponent, getPath: () => '/dieta/1' },
+    { label: 'Histórico Médico', icon: CiMedicalClipboard as SvgIconComponent, getPath: () => '/historicomedico/1' },
     { label: 'Sair', icon: TbLogout2 as SvgIconComponent, getPath: () => '/logout' },
 ];

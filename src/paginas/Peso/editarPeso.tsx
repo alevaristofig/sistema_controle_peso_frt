@@ -1,10 +1,10 @@
-import { ReactElement, useState, useEffect, useRef } from "react";
+import { ReactElement, useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 
 import { RootState } from "../../redux/root-reducer";
-import { salvar, buscar } from "../../redux/peso/slice";
+import { atualizar, buscar } from "../../redux/peso/slice";
 
 import usePeso from "../../hooks/Peso/pesoHook";
 
@@ -12,20 +12,22 @@ import AppLayout from "../../componentes/Layout/AppLayout";
 import ModalToken from '../../componentes/Token';
 import Button from '../../componentes/ui/Button';
 import Input from '../../componentes/ui/Input';
-import { formGroup, labelClass, pageContainer, requiredClass } from '../../componentes/ui/styles';
+import { actionGroup, btnInfo, formGroup, labelClass, pageContainer, requiredClass } from '../../componentes/ui/styles';
 
 const EditarPeso = (): ReactElement => {
 
     const dispatch = useDispatch();
-    const { loading, pesos, revalidarToken } = useSelector((state: RootState) => state.peso);
+    const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const { loading, pesos, revalidarToken, sucesso } = useSelector((state: RootState) => state.peso);
 
-    const [pesoValor,setPesoValor] = useState<number>(0.00);
+    const [pesoValor,setPesoValor] = useState('');
     const [imc,setImc] = useState<number>(0.00);
     const [dataCadastro,setDataCadastro] = useState('');
-    const [dataAtualizacao,setDataAtualizacao] = useState<string>("");
     const { id } = useParams();
+    const paginaAtual = searchParams.get('page') || '1';
 
-    const { formatarPeso } = usePeso();
+    const { formatarPeso, formatarPesoInput } = usePeso();
 
     useEffect(() => {    
         if (id && (!pesos.dados || pesos.dados.length === 0)) {
@@ -33,11 +35,10 @@ const EditarPeso = (): ReactElement => {
             return;
         }
 
-        // Quando os dados chegarem, popula os states
         if (pesos.dados && pesos.dados.length > 0) {
             const pesoData = pesos.dados[0];
 
-            setPesoValor(pesoData.valor);
+            setPesoValor(Number(pesoData.valor).toFixed(2));
             setImc(pesoData.imc);
             setDataCadastro(
                 new Date(pesoData.dataCadastro)
@@ -47,47 +48,46 @@ const EditarPeso = (): ReactElement => {
         }
     }, [id, pesos.dados, dispatch])
 
-    const mascaraPeso = (peso: string): void => {  
+    useEffect(() => {
+        if (sucesso) {
+            navigate('/peso/1', { replace: true });
+        }
+    }, [sucesso, navigate]);
 
-       const formatador = new Intl.NumberFormat('pt-BR', {
-            style: 'unit',
-            unit: 'kilogram',
-            maximumFractionDigits: 2,
-        });
+    const mascaraPeso = (peso: string): void => {
+        setPesoValor(formatarPesoInput(peso));
     }
 
-    const calcularImc = (peso: string): void => {
-        let pesoAux = parseFloat(peso);
-        let imcValor =  pesoAux / (1.70 * 1.70);       
-
+    const calcularImc = (): void => {
+        const pesoNumerico = formatarPeso(pesoValor);
+        const imcValor = pesoNumerico / (1.70 * 1.70);
         setImc(parseFloat(imcValor.toFixed(2)));
     }
 
+    const montarDataCadastro = (data: string): string => {
+        const agora = new Date();
+        const [ano, mes, dia] = data.split('-').map(Number);
+        const dataCompleta = new Date(
+            ano,
+            mes - 1,
+            dia,
+            agora.getHours(),
+            agora.getMinutes(),
+            agora.getSeconds()
+        );
+
+        return dataCompleta.toISOString();
+    };
+
     const salvarPeso = (e: React.ChangeEvent<HTMLFormElement>): void => {
-        e.preventDefault();
+        e.preventDefault();        
 
-        let dataBanco = dataCadastro.split('/');
-        let dataAtual = new Date();
-
-        let dataCadastroBanco = new Date(dataBanco[2]+'-'+dataBanco[1]+'-'
-                                    +dataBanco[0]
-                                    +`T${dataAtual.toLocaleTimeString()}`);
-
-        let dados = {
-            'valor': pesoValor,
-            'imc': imc,
-            'dataCadastro': dataCadastroBanco.toISOString(),
-            'dataAtualizacao': dataAtualizacao,            
-        }
-        
-        dispatch(salvar({
-            dados
+        dispatch(atualizar({
+            id,
+            valor: formatarPeso(pesoValor),
+            imc,
+            dataCadastro: montarDataCadastro(dataCadastro)
         }));
-        
-        setPesoValor(0.00);
-        setImc(0.00);
-        setDataCadastro('');
-        //inputRef.current.setInputValue(); 
     }
 
     return(
@@ -110,7 +110,8 @@ const EditarPeso = (): ReactElement => {
                             type='text'   
                             value={pesoValor}                                                                                                                                                                                        
                             onChange={(e) => mascaraPeso(e.target.value)} 
-                            onBlur={(e) => calcularImc(e.target.value)}
+                            onBlur={calcularImc}
+                            inputMode="decimal"
                             required
                         />    
                     </div>
@@ -132,8 +133,13 @@ const EditarPeso = (): ReactElement => {
                             value={dataCadastro}
                             onChange={ e => setDataCadastro(e.target.value)}/>                            
                     </div>
-                    <div className={formGroup}>
-                        <Button type="submit" variant="primary">Cadastrar</Button>
+                    <div className={`mt-4 ${actionGroup}`}>
+                        <Button type="submit" variant="primary" className="cursor-pointer" disabled={loading}>
+                            Editar
+                        </Button>
+                        <Link to={`/peso/${paginaAtual}`} className={btnInfo}>
+                            Voltar
+                        </Link>
                     </div>
                 </form>
             </div>

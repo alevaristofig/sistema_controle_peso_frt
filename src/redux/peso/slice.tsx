@@ -13,7 +13,8 @@ const initialState: IPesoState = {
     primeiroPeso: null,
     ultimoPeso: null,
     revalidarToken: false,
-    loading: false
+    loading: false,
+    sucesso: false
 }
 
 export const pesoSlice = createSlice({
@@ -22,6 +23,7 @@ export const pesoSlice = createSlice({
     reducers: {
         listar: (state,action) => {                        
             state.loading = true;
+            state.sucesso = false;
         },
         listarSucesso(state,action) {
             state.loading = false;
@@ -54,10 +56,12 @@ export const pesoSlice = createSlice({
             toast.error(action.payload);
         },
          atualizar(state,action) {
-            state.loading = true;            
+            state.loading = true;
+            state.sucesso = false;
         },
         atualizarSucesso(state) {
             state.loading = false;
+            state.sucesso = true;
             toast.success("Peso atualizado com Sucesso!");
         },
         atualizarError(state,action) {
@@ -95,7 +99,7 @@ export const pesoSlice = createSlice({
         },
         apgarError(state) {
             state.loading = false;
-            toast.success("Ocorreu um erro ao apagar o peso!");
+            toast.error("Ocorreu um erro ao apagar o peso!");
         },
         revalidarToken(state) {               
             state.revalidarToken = true;                           

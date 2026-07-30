@@ -56,7 +56,7 @@ const HomeTrainingCard = ({
                 title="Treinos"
                 iconBgClass="bg-orange-100 text-orange-600"
                 action={
-                    <HomeActionLink to="/treino/0" variant="outline">
+                    <HomeActionLink to="/treino/1" variant="outline">
                         Ver Treinos
                     </HomeActionLink>
                 }

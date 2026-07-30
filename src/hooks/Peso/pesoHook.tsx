@@ -1,27 +1,34 @@
-import { use, useState } from "react";
-
 const usePeso = () => {
 
-    const formatarPeso = (peso: string): number => {       
-        if(peso === '') {
-            return 0.00;
-        } else {
-            let valor = peso + '';             
-            let valorAux = parseInt(valor.replace(/[\D]+/g,''));            
-            valor = valorAux + '';
-            
-            valor = valor.replace(/([0-9]{2})$/g, ".$1");
-            
-            if (valor.length > 6) {
-                valor = valor.replace(/([0-9]{3}),([0-9]{2}$)/g, ".$1,$2");
-            }
-    //console.log('valor hook', valor);
-            return parseFloat(valor);
-            //return parseFloat(peso);
-        }
-    }
+    /**
+     * Máscara de peso: dígitos da direita para a esquerda com 2 casas decimais.
+     * Ex.: 1 → 0.01 | 109 → 1.09 | 10900 → 109.00
+     */
+    const formatarPesoInput = (peso: string): string => {
+        let digitos = peso.replace(/\D/g, '');
 
-    return { formatarPeso };
-}
+        if (!digitos) {
+            return '';
+        }
+
+        // Evita pesos absurdos (até 9999.99)
+        digitos = digitos.slice(0, 6);
+
+        const valor = (parseInt(digitos, 10) / 100).toFixed(2);
+
+        return valor;
+    };
+
+    const formatarPeso = (peso: string): number => {
+        if (!peso) {
+            return 0;
+        }
+
+        const num = parseFloat(peso.replace(',', '.'));
+        return Number.isNaN(num) ? 0 : num;
+    };
+
+    return { formatarPeso, formatarPesoInput };
+};
 
 export default usePeso;

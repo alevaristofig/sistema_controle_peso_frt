@@ -30,9 +30,9 @@ const Exercicio = (): ReactElement => {
 
     useEffect(() => {
         dispatch(listar({
-            'page': page
+            'page': Math.max(0, Number(page) - 1)
         }));
-    },[]);
+    }, [page, dispatch]);
 
     const formatarData = (dataFormatada: Date): string => {
         let d = new Date(dataFormatada);

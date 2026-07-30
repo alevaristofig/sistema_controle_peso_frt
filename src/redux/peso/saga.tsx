@@ -5,7 +5,8 @@ import axios, { AxiosResponse } from 'axios';
 
 import { revalidarToken, buscarPrimeiroPesoSucesso, buscarPrimeiroPesoError, buscarUltimoPesoSucesso, buscarUltimoPesoError,
          listarSucesso, listarError, apgarSucesso, apgarError, salvarSucesso, salvarError, 
-         buscarSucesso} from './slice';
+         buscarSucesso, listar as listarAction, buscarPrimeiroPeso as buscarPrimeiroPesoAction,
+         buscarUltimoPeso as buscarUltimoPesoAction, atualizarSucesso, atualizarError } from './slice';
 
 import { IPeso } from '../../interfaces/peso/peso.interface';
 import { ISessaoPeso } from '../../interfaces/sessao/sessao-peso.interface';
@@ -38,7 +39,7 @@ function* listar(action: AnyAction): Generator<any, void, AxiosResponse<IPesoRes
             links: response.data._links,
             url: 'peso'
         }
-           
+           console.log('responsePeso', responsePeso);
             yield put(listarSucesso(responsePeso));
         } catch(error: any) {    
              if(error.response.status === 401) {
@@ -73,6 +74,7 @@ function* salvar(action: AnyAction): Generator<any, void, AxiosResponse<IPesoRes
         let urls = setUrl; 
         
         action.payload.dados = {
+            ...action.payload.dados,
             pessoa: {
                 id: urls.pessoa.id
             }
@@ -96,28 +98,30 @@ function* salvar(action: AnyAction): Generator<any, void, AxiosResponse<IPesoRes
 
 function* atualizar(action: AnyAction): Generator<any, void, AxiosResponse<IPesoResponse>> {
     try {
-        let urls = setUrl; 
+        let url = authService.getUrls();
+        const pessoa = authService.getUser();                   
         
         let dados = {
             'valor': action.payload.valor,
             'imc': action.payload.imc,
-            'dataCadastro': action.payload.dataCadastro,
-            'dataAtualizacao': action.payload.dataAtualizacao,
-            'pessoa': action.payload.pessoa
+            'dataCadastro': action.payload.dataCadastro,            
+            'pessoa': {
+                'id': pessoa?.id
+            }
         };
 
-        yield call(axios.put,`${urls.url.pesos.href}/${action.payload.id}`,dados,{
+        yield call(axios.put,`${url?.pesos.href}/${action.payload.id}`,dados,{
             headers: {
-                "Authorization": `Bearer ${sessionStorage.getItem('token')}`
+                "Authorization": `Bearer ${authService.getToken()}`
             }
         }); 
 
-        yield put(salvarSucesso());
+        yield put(atualizarSucesso());
     } catch(error: any) {        
             if(error.response.status === 401) {            
                 yield put(revalidarToken());
             } else {
-                yield put(salvarError(error.response.data.userMessage));
+                yield put(atualizarError(error.response.data.userMessage));
             }        
         }  
 }
@@ -161,15 +165,18 @@ function* buscarUltimoPeso(action: AnyAction) {
 function* apagar(action: AnyAction): Generator<any, void, void> {
     try {
 
-        let urls = setUrl;   
+        let url = authService.getUrls();
 
-        yield call(axios.delete,`${urls.url.pesos.href}/${action.payload.id}`,{
+        yield call(axios.delete,`${url?.pesos.href}/${action.payload.id}`,{
             headers: {
-                "Authorization": `Bearer ${sessionStorage.getItem('token')}` ,
+                "Authorization": `Bearer ${authService.getToken()}` ,
             }
         });
 
         yield put(apgarSucesso());
+        yield put(listarAction({ page: action.payload.page }));
+        yield put(buscarPrimeiroPesoAction());
+        yield put(buscarUltimoPesoAction());
 
     } catch(error) {
         yield put(apgarError());

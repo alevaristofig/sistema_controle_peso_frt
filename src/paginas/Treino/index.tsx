@@ -28,19 +28,19 @@ const Treino = (): ReactElement => {
     const [diaSemana,setDiaSemana] = useState<string>('');
 
     useEffect(() => {
-    
         let dataAtual = new Date();
 
         setData(dataAtual.toLocaleDateString());
-
-        dispatch(listar({
-            'page': page
-        }));
+        formatarDiaSemana(dataAtual);
 
         dispatch(listarSemPaginacao());
+    }, [dispatch]);
 
-        formatarDiaSemana(dataAtual);
-    },[]);
+    useEffect(() => {
+        dispatch(listar({
+            'page': Math.max(0, Number(page) - 1)
+        }));
+    }, [page, dispatch]);
 
     const formatarDiaSemana = (dataFormatacao: Date): void => {
         switch(dataFormatacao.getDay()) {

@@ -33,7 +33,7 @@ function* listar(action: AnyAction): Generator<any, void, AxiosResponse<IAliment
             dados: response.data.page.totalElements === 0 ? [] : response.data._embedded.alimentoModelList,
             paginacao: response.data.page,
             links: response.data._links,
-            url: 'treino'
+            url: 'alimento'
         }
        
         yield put(listarSucesso(responseAlimento));

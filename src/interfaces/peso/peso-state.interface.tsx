@@ -9,5 +9,6 @@ export interface IPesoState {
     primeiroPeso: IPeso | null,
     ultimoPeso: IPeso | null,
     revalidarToken: boolean,
-    loading: boolean
+    loading: boolean,
+    sucesso: boolean
 }

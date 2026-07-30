@@ -44,7 +44,7 @@ const HomeWeightCard = ({ primeiroPeso, ultimoPeso }: HomeWeightCardProps): Reac
                 title="Peso e IMC"
                 iconBgClass="bg-violet-100 text-violet-600"
                 action={
-                    <HomeActionLink to="/peso/0" variant="outline">
+                    <HomeActionLink to="/peso/1" variant="outline">
                         Ver Pesos
                     </HomeActionLink>
                 }
