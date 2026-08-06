@@ -10,7 +10,8 @@ const initialState: IAlimentoState = {
     },
     modalToken: false,
     revalidarToken: false,
-    loading: false
+    loading: false,
+    sucesso: false
 }
 
 export const alimentoSlice = createSlice({
@@ -19,6 +20,12 @@ export const alimentoSlice = createSlice({
     reducers: {
         listar: (state,action) => {
             state.loading = true;
+            state.sucesso = false;
+            state.alimentos = {
+                dados: [],
+                paginacao: null,
+                url: ''
+            };
         },
         listarSucesso: (state,action) => {
             state.loading = false;
@@ -38,10 +45,7 @@ export const alimentoSlice = createSlice({
         listarSemPaginacaoError: (state,action) => {
             state.loading = false;
             toast.error(action.payload);  
-        },
-        salvar: (state,action) => {
-            state.loading = true;
-        },
+        },       
         buscar: (state,action) => {                        
             state.loading = true;
             state.alimentos.dados = [];
@@ -54,6 +58,9 @@ export const alimentoSlice = createSlice({
             state.loading = false;  
             toast.error(action.payload);         
         },
+        salvar: (state,action) => {            
+            state.loading = true;
+        },
         salvarSucesso: (state) => {           
             state.loading = false;
             toast.success("Alimento cadastrado com Sucesso!");
@@ -63,10 +70,12 @@ export const alimentoSlice = createSlice({
             toast.error(action.payload);
         },
         atualizar: (state, action) => {
-            state.loading = false;
+            state.loading = true;
+            state.sucesso = false;
         },
         atualizarSucesso: (state) => {
             state.loading = false;
+            state.sucesso = true;
             toast.success("Alimento atualizado com Sucesso!");
         },
         atualizarError: (state, action) => {

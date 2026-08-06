@@ -29,7 +29,8 @@ const CadastroAlimento = (): ReactElement => {
         setCaloria(formatarCaloria(calorias));
     }
 
-    const salvarAlimento = (): void => {
+    const salvarAlimento = (e: React.FormEvent<HTMLFormElement>): void => {
+        e.preventDefault();
 
         dispatch(salvar({
             'nome': nome,
@@ -88,7 +89,7 @@ const CadastroAlimento = (): ReactElement => {
                         /> 
                     </div>
                     <div className={formGroup}>
-                        <Button type="submit" variant="primary">Cadastrar</Button>
+                        <Button type="submit" variant="primary" className="cursor-pointer">Cadastrar</Button>
                     </div>
                 </form>
             </div>

@@ -4,7 +4,8 @@ import { useParams, useNavigate } from 'react-router';
 import { ToastContainer } from "react-toastify";
 
 import { RootState } from "../../redux/root-reducer";
-import { buscar } from '../../redux/alimento/slice';
+import { store } from "../../redux/store";
+import { atualizar, buscar } from '../../redux/alimento/slice';
 import useAlimento from '../../hooks/Alimento/alimentoHook';
 
 import AppLayout from '../../componentes/Layout/AppLayout';
@@ -17,6 +18,7 @@ import { formGroup, labelClass, pageContainer, requiredClass } from '../../compo
 const EditarAlimento = (): ReactElement => {
 
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const { loading, alimentos, revalidarToken } = useSelector((state: RootState) => state.alimento);
 
     const [nome,setNome] = useState<string>('');
@@ -48,7 +50,20 @@ const EditarAlimento = (): ReactElement => {
         }
     },[id, alimentos.dados, dispatch]);
 
-    const salvarAlimento = (): void => {}
+    const editarAlimento = (e: React.FormEvent<HTMLFormElement>): void => {
+        e.preventDefault();
+        
+        dispatch(atualizar({
+            'id': id,
+            'nome': nome,
+            'quantidade': quantidade,
+            'calorias': caloria  
+        }));
+
+        setTimeout(() => {
+            navigate('/alimento/1', { replace: true });
+        }, 6000);
+    }
 
     return(
         <AppLayout>
@@ -61,7 +76,7 @@ const EditarAlimento = (): ReactElement => {
             }
             <div className={pageContainer}>
                 <ToastContainer />
-                <form onSubmit={salvarAlimento}>
+                <form onSubmit={editarAlimento}>
                     <div className={formGroup}>
                         <label className={labelClass}>
                             Nome<span className={requiredClass}>*</span>
@@ -96,7 +111,9 @@ const EditarAlimento = (): ReactElement => {
                         /> 
                     </div>
                     <div className={formGroup}>
-                        <Button type="submit" variant="primary">Cadastrar</Button>
+                        <Button type="submit" variant="primary" className="cursor-pointer" disabled={loading}>
+                            Editar
+                        </Button>
                     </div>
                 </form>
             </div>

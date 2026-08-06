@@ -8,5 +8,6 @@ export interface IAlimentoState {
     },
     modalToken: boolean,
     revalidarToken: boolean,
-    loading: boolean
+    loading: boolean,
+    sucesso: boolean
 }

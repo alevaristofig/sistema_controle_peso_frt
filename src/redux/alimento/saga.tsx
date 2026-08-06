@@ -89,20 +89,21 @@ function* listarSemPaginacao(): Generator<any, void, AxiosResponse<IAlimentoResp
 function* salvar(action: AnyAction): Generator<any, void, AxiosResponse<void>> {
     try {
 
-        let urls = setUrl; 
+        let url = authService.getUrls();
+        let dadosPessoa = authService.getUser();  
 
         let dados = {
             'nome': action.payload.nome,
             'quantidade': action.payload.quantidade,
             'calorias': action.payload.calorias,  
             'pessoa': {
-                'id': urls.pessoa.id
+                'id': dadosPessoa?.id
             }          
         }
 
-        yield call(axios.post,`${urls.url.alimentos.href}`,dados,{
+        yield call(axios.post,`${url?.alimentos.href}`,dados,{
             headers: {
-                "Authorization": `Bearer ${sessionStorage.getItem('token')}`
+                "Authorization": `Bearer ${authService.getToken()}`
             }
         });
 
@@ -120,20 +121,21 @@ function* salvar(action: AnyAction): Generator<any, void, AxiosResponse<void>> {
 function* atualizar(action: AnyAction): Generator<any, void, AxiosResponse<IAlimento>> {
     try {
 
-        let urls = setUrl; 
+        let url = authService.getUrls();
+        let dadosPessoa = authService.getUser(); 
 
         let dados = {
             'nome': action.payload.nome,
             'quantidade': action.payload.quantidade,
             'calorias': action.payload.calorias,  
             'pessoa': {
-                'id': urls.pessoa.id
+                'id': dadosPessoa?.id
             }          
         }
 
-        yield call(axios.put,`${urls.url.alimentos.href}/${action.payload.id}`,dados,{
+        yield call(axios.put,`${url?.alimentos.href}/${action.payload.id}`,dados,{
             headers: {
-                "Authorization": `Bearer ${sessionStorage.getItem('token')}`
+                "Authorization": `Bearer ${authService.getToken()}`
             }
         });
 
