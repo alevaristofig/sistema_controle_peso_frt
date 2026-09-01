@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer } from "react-toastify";
 
 import { RootState } from "../../redux/root-reducer";
-import { listar } from "../../redux/dieta/slice";
+import { listar, apagar } from "../../redux/dieta/slice";
 
 import AppLayout from '../../componentes/Layout/AppLayout';
 import Paginacao from '../../componentes/Paginacao';
@@ -42,8 +42,11 @@ const Dieta = (): ReactElement => {
         return data.toLocaleDateString('pt-BR');
     }
 
-    const apagarDieta = (id: number) => {
-
+    const apagarDieta = (id: number): void => {
+        dispatch(apagar({
+            "id": id,
+            "page": Math.max(0, Number(page) - 1)
+        }));
     }
 
     return(

@@ -3,7 +3,7 @@ import { AnyAction } from 'redux-saga';
 
 import { revalidarToken, listarSucesso, listarError, buscarSucesso, buscarError, salvarSucesso, 
          salvarError, salvarDietaAlimentoSucesso,
-         salvarDietaAlimentoError } from './slice';
+         salvarDietaAlimentoError, apgarSucesso, apgarError, listar as listarAction } from './slice';
 
 import axios, { AxiosResponse } from 'axios';
 
@@ -128,9 +128,33 @@ function* salvarDietaAlimento(action: AnyAction) {
     }
 }
 
+function* apagar(action: AnyAction): Generator<any, void, void> {
+    try {
+
+        let url = authService.getUrls();
+
+        yield call(axios.delete,`${url?.dietas.href}/${action.payload.id}`,{
+            headers: {
+                "Authorization": `Bearer ${authService.getToken()}` ,
+            }
+        });
+
+        yield put(apgarSucesso());
+        yield put(listarAction({ page: action.payload.page }));
+
+    } catch(error: any) {
+        if(error.response?.status === 401) {
+            yield put(revalidarToken());
+        } else {
+            yield put(apgarError());
+        }
+    }
+}
+
 export default all([
     takeEvery('dieta/listar', listar),
     takeEvery('dieta/salvar', salvar),
     takeEvery('dieta/salvarDietaAlimento', salvarDietaAlimento),
     takeEvery('dieta/buscar', buscar),
+    takeEvery('dieta/apagar', apagar),
 ]);

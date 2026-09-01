@@ -52,6 +52,17 @@ export const historicoMedicoSlice = createSlice({
             state.loading = false;
             toast.error(action.payload);
         },
+        apagar(state,action) {
+            state.loading = true;
+        },
+        apgarSucesso(state) {
+            state.loading = false;
+            toast.success("Histórico Médico apagado com Sucesso!");
+        },
+        apgarError(state) {
+            state.loading = false;
+            toast.error("Ocorreu um erro ao apagar o histórico médico!");
+        },
         revalidarToken(state) {              
             state.revalidarToken = true;                           
         }
@@ -59,6 +70,6 @@ export const historicoMedicoSlice = createSlice({
 });
 
 export const { revalidarToken, listar, listarSucesso, listarError, buscar, buscarSucesso, buscarError,
-               salvar, salvarSucesso, salvarError } = historicoMedicoSlice.actions;
+               salvar, salvarSucesso, salvarError, apagar, apgarSucesso, apgarError } = historicoMedicoSlice.actions;
 
 export default historicoMedicoSlice.reducer;

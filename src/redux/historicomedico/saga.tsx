@@ -1,7 +1,8 @@
 import { all, takeEvery, put, call } from 'redux-saga/effects';
 import { AnyAction } from 'redux-saga';
 
-import { revalidarToken, listarSucesso, listarError, buscarSucesso, buscarError, salvarSucesso, salvarError } from './slice';
+import { revalidarToken, listarSucesso, listarError, buscarSucesso, buscarError, salvarSucesso, salvarError,
+         apgarSucesso, apgarError, listar as listarAction } from './slice';
 
 import axios, { AxiosResponse } from 'axios';
 import { ISessaoHistoricoMedico } from '../../interfaces/sessao/sessao-historicomedico.interface';
@@ -90,8 +91,32 @@ function* salvar(action: AnyAction): Generator<any, void, AxiosResponse<IHistori
     }
 }
 
+function* apagar(action: AnyAction): Generator<any, void, void> {
+    try {
+
+        let url = authService.getUrls();
+
+        yield call(axios.delete,`${url?.historicomedico.href}/${action.payload.id}`,{
+            headers: {
+                "Authorization": `Bearer ${authService.getToken()}` ,
+            }
+        });
+
+        yield put(apgarSucesso());
+        yield put(listarAction({ page: action.payload.page }));
+
+    } catch(error: any) {
+        if(error.response?.status === 401) {
+            yield put(revalidarToken());
+        } else {
+            yield put(apgarError());
+        }
+    }
+}
+
 export default all([
     takeEvery('historicomedico/listar', listar),
     takeEvery('historicomedico/salvar', salvar),    
     takeEvery('historicomedico/buscar', buscar),
+    takeEvery('historicomedico/apagar', apagar),
 ]);

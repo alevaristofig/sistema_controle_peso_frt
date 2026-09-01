@@ -2,7 +2,8 @@ import { all, takeEvery, put, call } from 'redux-saga/effects';
 import { AnyAction } from 'redux-saga';
 
 import { revalidarToken, listarSucesso, listarError, salvarSucesso, salvarError, listarSemPaginacaoSucesso,
-         listarSemPaginacaoError, buscarSucesso, buscarError, atualizarSucesso, atualizarError } from './slice';
+         listarSemPaginacaoError, buscarSucesso, buscarError, atualizarSucesso, atualizarError,
+         apgarSucesso, apgarError, listar as listarAction } from './slice';
 
 import axios, { AxiosResponse } from 'axios';
 import { ISessaoAlimento } from '../../interfaces/sessao/sessao-alimento.interface';
@@ -150,10 +151,34 @@ function* atualizar(action: AnyAction): Generator<any, void, AxiosResponse<IAlim
     }
 }
 
+function* apagar(action: AnyAction): Generator<any, void, void> {
+    try {
+
+        let url = authService.getUrls();
+
+        yield call(axios.delete,`${url?.alimentos.href}/${action.payload.id}`,{
+            headers: {
+                "Authorization": `Bearer ${authService.getToken()}` ,
+            }
+        });
+
+        yield put(apgarSucesso());
+        yield put(listarAction({ page: action.payload.page }));
+
+    } catch(error: any) {
+        if(error.response?.status === 401) {
+            yield put(revalidarToken());
+        } else {
+            yield put(apgarError());
+        }
+    }
+}
+
 export default all([
     takeEvery('alimento/listar', listar),
     takeEvery('alimento/salvar', salvar),
     takeEvery('alimento/listarSemPaginacao', listarSemPaginacao),
     takeEvery('alimento/atualizar', atualizar),
     takeEvery('alimento/buscar', buscar),
+    takeEvery('alimento/apagar', apagar),
 ]);

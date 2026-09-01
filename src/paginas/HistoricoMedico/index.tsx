@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer } from "react-toastify";
 
 import { RootState } from "../../redux/root-reducer";
-import { listar } from "../../redux/historicomedico/slice";
+import { listar, apagar } from "../../redux/historicomedico/slice";
 
 import AppLayout from '../../componentes/Layout/AppLayout';
 import Paginacao from '../../componentes/Paginacao';
@@ -43,7 +43,10 @@ const HistoricoMedico = (): ReactElement => {
     }
 
     const apagarHistoricoMedico = (id: number): void => {
-
+        dispatch(apagar({
+            "id": id,
+            "page": Math.max(0, Number(page) - 1)
+        }));
     }
 
     return(

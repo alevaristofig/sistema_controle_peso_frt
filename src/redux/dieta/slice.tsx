@@ -61,6 +61,17 @@ export const dietaSlice = createSlice({
             state.loading = false;
             toast.error(action.payload);
         },
+        apagar(state,action) {
+            state.loading = true;
+        },
+        apgarSucesso(state) {
+            state.loading = false;
+            toast.success("Dieta apagada com Sucesso!");
+        },
+        apgarError(state) {
+            state.loading = false;
+            toast.error("Ocorreu um erro ao apagar a dieta!");
+        },
         revalidarToken(state) {   
            state.revalidarToken = true;                             
         },
@@ -69,6 +80,7 @@ export const dietaSlice = createSlice({
 
 export const { revalidarToken, listar, listarSucesso, listarError, buscar, buscarSucesso, buscarError,
                salvar, salvarSucesso, salvarError,
-               salvarDietaAlimento, salvarDietaAlimentoSucesso, salvarDietaAlimentoError } = dietaSlice.actions;
+               salvarDietaAlimento, salvarDietaAlimentoSucesso, salvarDietaAlimentoError,
+               apagar, apgarSucesso, apgarError } = dietaSlice.actions;
 
 export default dietaSlice.reducer;

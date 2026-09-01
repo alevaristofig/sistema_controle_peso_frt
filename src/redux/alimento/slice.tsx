@@ -82,6 +82,17 @@ export const alimentoSlice = createSlice({
             state.loading = false;
             toast.error(action.payload);
         },
+        apagar(state,action) {
+            state.loading = true;
+        },
+        apgarSucesso(state) {
+            state.loading = false;
+            toast.success("Alimento apagado com Sucesso!");
+        },
+        apgarError(state) {
+            state.loading = false;
+            toast.error("Ocorreu um erro ao apagar o alimento!");
+        },
         revalidarToken(state) { 
             state.loading = false;                        
             state.revalidarToken = true;                            
@@ -92,6 +103,6 @@ export const alimentoSlice = createSlice({
 export const { revalidarToken, listar, listarSucesso, listarError,
                salvar, salvarSucesso, salvarError, listarSemPaginacao, listarSemPaginacaoSucesso,
                listarSemPaginacaoError, buscar, buscarSucesso, buscarError, atualizar, 
-               atualizarSucesso, atualizarError } = alimentoSlice.actions;
+               atualizarSucesso, atualizarError, apagar, apgarSucesso, apgarError } = alimentoSlice.actions;
 
 export default alimentoSlice.reducer;
