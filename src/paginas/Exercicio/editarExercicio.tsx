@@ -29,13 +29,13 @@ const EditarExercicio = (): ReactElement => {
     useEffect(() => {
         const exerciciosAtual = exercicios.dados?.[0];
 
-        if (!loading && Number(exerciciosAtual?.id) !== Number(id)) {
+        if (!loading && Number(exerciciosAtual?.id) !== Number(id)) {            
             dispatch(buscar({ id }));
             return;
         }
 
         // Quando os dados chegarem, popula os states
-        if (exercicios.dados && exercicios.dados.length > 0) {
+        if (exercicios.dados && exercicios.dados.length > 0) {            
             const exerciciosData = exercicios.dados[0];
 
             setNome(exerciciosData.nome);
@@ -109,7 +109,7 @@ const EditarExercicio = (): ReactElement => {
                     </div>
 
                     <div className={formGroup}>
-                        <Button type="submit" variant="primary">Atualizar</Button>
+                        <Button type="submit" variant="primary" className='cursor-pointer'>Atualizar</Button>
                     </div>
                 </form>
             </div>

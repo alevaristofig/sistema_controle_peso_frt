@@ -44,7 +44,7 @@ export const exercicioSlice = createSlice({
         },
         buscarSucesso(state,action) {
             state.loading = false;
-            state.exercicios = action.payload;
+            state.exercicios.dados[0] = action.payload;
         },
         buscarError(state,action) {
             state.loading = false;  
@@ -72,6 +72,17 @@ export const exercicioSlice = createSlice({
             state.loading = false;
             toast.error(action.payload);
         },
+        apagar(state,action) {
+            state.loading = true;
+        },
+        apgarSucesso(state) {
+            state.loading = false;
+            toast.success("Exercício apagado com Sucesso!");
+        },
+        apgarError(state) {
+            state.loading = false;
+            toast.error("Ocorreu um erro ao apagar o exercício!");
+        },
         revalidarToken(state) {   
             state.modalToken = true;                           
         },
@@ -81,6 +92,6 @@ export const exercicioSlice = createSlice({
 export const { revalidarToken, listar, listarSucesso, listarError, listarSemPaginacao, 
                listarSemPaginacaoSucesso, listarSemPaginacaoError, salvar, salvarSucesso,
                salvarError, buscar, buscarSucesso, buscarError, atualizar, atualizarSucesso, 
-               atualizarError } = exercicioSlice.actions;
+               atualizarError, apagar, apgarSucesso, apgarError } = exercicioSlice.actions;
 
 export default exercicioSlice.reducer;

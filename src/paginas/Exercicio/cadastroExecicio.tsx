@@ -22,12 +22,6 @@ const CadastroExecicio = (): ReactElement => {
     const [frequencia,setFrequencia] = useState<string>('');
     const [tempo,setTempo] = useState<string>('');
 
-    useEffect(() => {
-        if(sessionStorage.getItem('token') == null) {           
-            navigate('/login');
-        }
-    });
-
     const salvarExercicio = (e: React.ChangeEvent<HTMLFormElement>): void => {
         e.preventDefault();
 

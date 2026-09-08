@@ -162,14 +162,14 @@ function* apagar(action: AnyAction): Generator<any, void, void> {
             }
         });
 
-        yield put(apgarSucesso());
+        yield put(apgarSucesso({ id: action.payload.id }));
         yield put(listarAction({ page: action.payload.page }));
 
     } catch(error: any) {
         if(error.response?.status === 401) {
             yield put(revalidarToken());
         } else {
-            yield put(apgarError());
+            yield put(apgarError(error.response?.data?.userMessage || "Ocorreu um erro ao apagar o alimento!"));
         }
     }
 }

@@ -26,7 +26,7 @@ const Alimento = (): ReactElement => {
 
     const dispatch = useDispatch();
 
-    const { modalToken, loading, alimentos } = useSelector((state: RootState) => state.alimento); 
+    const { revalidarToken, loading, alimentos } = useSelector((state: RootState) => state.alimento); 
 
     const { page } = useParams();
 
@@ -52,7 +52,7 @@ const Alimento = (): ReactElement => {
     return(
         <>
             {
-                modalToken
+                revalidarToken
                 ?
                     <ModalToken />
                 :
@@ -67,7 +67,7 @@ const Alimento = (): ReactElement => {
                         <Link to="/cadastroalimento" className={btnSuccess}>Novo Alimento</Link>
                     </div>
                     {
-                        loading
+                        loading && alimentos.dados.length === 0
                         ?
                             <Spinner />
                         :
@@ -106,7 +106,7 @@ const Alimento = (): ReactElement => {
                                                                     <div className={actionGroup}>
                                                                         <Link to={`/editaralimento/${a.id}`} className={btnInfo}>Editar</Link>                                                                        
                                                                         <button type='button' 
-                                                                                className={btnDanger} 
+                                                                                className={`${btnDanger} cursor-pointer`}
                                                                                 onClick={() => apagarAlimento(a.id)}>Apagar</button>
                                                                     </div>
                                                                 </td>

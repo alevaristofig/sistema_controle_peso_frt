@@ -2,7 +2,8 @@ import { all, takeEvery, put, call } from 'redux-saga/effects';
 import { AnyAction } from 'redux-saga';
 
 import { revalidarToken, listarSucesso, listarError, listarSemPaginacaoSucesso, listarSemPaginacaoError,
-         salvarSucesso, salvarError, buscarSucesso, buscarError, atualizarSucesso, atualizarError } from './slice';
+         salvarSucesso, salvarError, buscarSucesso, buscarError, atualizarSucesso, atualizarError,
+         apgarSucesso, apgarError, listar as listarAction } from './slice';
 
 import axios, { AxiosResponse } from 'axios';
 import { ISessaoExercicio } from '../../interfaces/sessao/sessao-exercicio.interface';
@@ -77,7 +78,6 @@ function* buscar(action: AnyAction): Generator<any, void, AxiosResponse<IExercic
                                 "Authorization": `Bearer ${authService.getToken()}` ,
                             }
         });
-
 
         yield put(buscarSucesso(response.data));
     } catch(error: any) {
@@ -157,10 +157,34 @@ function* atualizar(action: AnyAction): Generator<any, void, AxiosResponse<void>
     }
 }
 
+function* apagar(action: AnyAction): Generator<any, void, void> {
+    try {
+
+        let url = authService.getUrls();
+
+        yield call(axios.delete,`${url?.exercicios.href}/${action.payload.id}`,{
+            headers: {
+                "Authorization": `Bearer ${authService.getToken()}` ,
+            }
+        });
+
+        yield put(apgarSucesso());
+        yield put(listarAction({ page: action.payload.page }));
+
+    } catch(error: any) {
+        if(error.response?.status === 401) {
+            yield put(revalidarToken());
+        } else {
+            yield put(apgarError());
+        }
+    }
+}
+
 export default all([
     takeEvery('exercicio/listar', listar),
     takeEvery('exercicio/listarSemPaginacao', listarSemPaginacao),
     takeEvery('exercicio/buscar', buscar),
     takeEvery('exercicio/salvar', salvar),
-    takeEvery('exercicio/atualizar', atualizar)
+    takeEvery('exercicio/atualizar', atualizar),
+    takeEvery('exercicio/apagar', apagar),
 ]);

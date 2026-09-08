@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer } from "react-toastify";
 
 import { RootState } from "../../redux/root-reducer";
-import { listar } from "../../redux/exercicio/slice";
+import { listar, apagar } from "../../redux/exercicio/slice";
 
 import AppLayout from '../../componentes/Layout/AppLayout';
 import Titulo from "../../componentes/Titulo";
@@ -18,6 +18,7 @@ import {
     tableHeadClass,
     tableCellClass,
     actionGroup,
+    btnSuccess,
 } from '../../componentes/ui/styles';
 
 const Exercicio = (): ReactElement => {
@@ -40,8 +41,11 @@ const Exercicio = (): ReactElement => {
         return d.toLocaleDateString('pt-BR')
     }
 
-    const removerExercicio = (id: number) => {
-
+    const removerExercicio = (id: number): void => {
+        dispatch(apagar({
+            "id": id,
+            "page": Math.max(0, Number(page) - 1)
+        }));
     }
 
     return(
@@ -50,6 +54,9 @@ const Exercicio = (): ReactElement => {
                 <ToastContainer />
             </div> 
             <div className={pageContainer}>
+                 <div>
+                    <Link to="/cadastroexercicio" className={btnSuccess}>Novo Exercício</Link>
+                </div>
                 {
                     exercicios.dados.length === 0 
                     ?
@@ -86,7 +93,7 @@ const Exercicio = (): ReactElement => {
                                                             <div className={actionGroup}>
                                                                 <Link to={`/editarexercicio/${m.id}`} className={btnInfo}>Editar</Link>                                                                        
                                                                 <button type='button' 
-                                                                        className={btnDanger} 
+                                                                        className={`${btnDanger} cursor-pointer`} 
                                                                         onClick={() => removerExercicio(m.id)}>Apagar</button>
                                                             </div>
                                                         </td>
