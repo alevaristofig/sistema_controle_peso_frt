@@ -1,10 +1,10 @@
 import { ReactElement, useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from 'react-router';
+import { useParams, useNavigate } from 'react-router';
 import { ToastContainer } from "react-toastify";
 
 import { RootState } from "../../redux/root-reducer";
-import { salvar, buscar } from "../../redux/historicomedico/slice";
+import { atualizar, buscar } from "../../redux/historicomedico/slice";
 
 import AppLayout from "../../componentes/Layout/AppLayout";
 import ModalToken from '../../componentes/Token';
@@ -15,6 +15,7 @@ import { formGroup, labelClass, pageContainer, requiredClass } from '../../compo
 const EditarHistoricoMedico = (): ReactElement => {
 
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const { modalToken, historicosMedicos, loading } = useSelector((state: RootState) => state.historicoMedico);
     const { id } = useParams();
 
@@ -39,20 +40,18 @@ const EditarHistoricoMedico = (): ReactElement => {
         }
     }, [id, historicosMedicos.dados, dispatch]);
 
-    const salvarHistoricoMedico = (e: React.ChangeEvent<HTMLFormElement>): void => {
-        e.preventDefault();
+    const atualizarHistoricoMedico = (e: React.FormEvent<HTMLFormElement>): void => {
+        e.preventDefault();        
 
-        let dataAtual = new Date();
-
-        dispatch(salvar({
-            descricao: descricao,
-            remedio: remedio,
-            dataCadastro: dataAtual.toISOString(),
-            dataAtualizacao: null
+        dispatch(atualizar({
+            id,
+            descricao,
+            remedio,
         }));
 
-        setDescricao('');
-        setRemedio('');
+        setTimeout(() => {
+            navigate('/historicomedico/1', { replace: true });
+        }, 6000);
     }
 
     return (
@@ -66,7 +65,7 @@ const EditarHistoricoMedico = (): ReactElement => {
             }
             <div className={pageContainer}>
                 <ToastContainer />
-                <form onSubmit={salvarHistoricoMedico}>
+                <form onSubmit={atualizarHistoricoMedico}>
                     <div className={formGroup}>
                         <label className={labelClass}>
                             Descrição<span className={requiredClass}>*</span>
@@ -90,7 +89,9 @@ const EditarHistoricoMedico = (): ReactElement => {
                         />
                     </div>
                     <div className={formGroup}>
-                        <Button type="submit" variant="primary">Cadastrar</Button>
+                        <Button type="submit" variant="primary" className="cursor-pointer" disabled={loading}>
+                            Atualizar
+                        </Button>
                     </div>
                 </form>
             </div>

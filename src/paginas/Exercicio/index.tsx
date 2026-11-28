@@ -58,7 +58,7 @@ const Exercicio = (): ReactElement => {
                     <Link to="/cadastroexercicio" className={btnSuccess}>Novo Exercício</Link>
                 </div>
                 {
-                    exercicios.dados.length === 0 
+                    !exercicios.dados || exercicios.dados.length === 0 
                     ?
                         <div className="mt-4">
                             <span>Nenhum exercício encontrado</span>                                    
@@ -105,7 +105,7 @@ const Exercicio = (): ReactElement => {
                                 </table>
                             </div>
                             {
-                                exercicios.paginacao.totalPages > 1
+                                exercicios.paginacao?.totalPages > 1
                                 ?
                                     <div className="mt-4">
                                         <Paginacao pesos={exercicios.paginacao} url={exercicios.url}/>

@@ -52,12 +52,23 @@ export const historicoMedicoSlice = createSlice({
             state.loading = false;
             toast.error(action.payload);
         },
+        atualizar(state,action) {
+            state.loading = true;
+        },
+        atualizarSucesso(state) {
+            state.loading = false;
+            toast.success("Histórico Médico atualizado com Sucesso!");
+        },
+        atualizarError(state,action) {
+            state.loading = false;
+            toast.error(action.payload);
+        },
         apagar(state,action) {
             state.loading = true;
         },
         apgarSucesso(state) {
             state.loading = false;
-            toast.success("Histórico Médico apagado com Sucesso!");
+            toast.success("Histórico Médico removido com Sucesso!");
         },
         apgarError(state) {
             state.loading = false;
@@ -70,6 +81,7 @@ export const historicoMedicoSlice = createSlice({
 });
 
 export const { revalidarToken, listar, listarSucesso, listarError, buscar, buscarSucesso, buscarError,
-               salvar, salvarSucesso, salvarError, apagar, apgarSucesso, apgarError } = historicoMedicoSlice.actions;
+               salvar, salvarSucesso, salvarError, atualizar, atualizarSucesso, atualizarError,
+               apagar, apgarSucesso, apgarError } = historicoMedicoSlice.actions;
 
 export default historicoMedicoSlice.reducer;

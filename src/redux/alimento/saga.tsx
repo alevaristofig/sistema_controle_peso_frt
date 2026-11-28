@@ -6,17 +6,9 @@ import { revalidarToken, listarSucesso, listarError, salvarSucesso, salvarError,
          apgarSucesso, apgarError, listar as listarAction } from './slice';
 
 import axios, { AxiosResponse } from 'axios';
-import { ISessaoAlimento } from '../../interfaces/sessao/sessao-alimento.interface';
 import { IAlimentoResponse } from '../../interfaces/alimento/alimento-response.interface';
 import { IAlimento } from '../../interfaces/alimento/alimento.interface';
 import { authService } from '../../service/auth';
-
-const setUrl: ISessaoAlimento = {
-    url: JSON.parse(sessionStorage.getItem('urls')!),
-    listar: "listaralimentospaginacao",
-    listarsempaginacao: "listaralimentossempaginacao",
-    pessoa: JSON.parse(sessionStorage.getItem('dadosPessoa')!),
-}
 
 function* listar(action: AnyAction): Generator<any, void, AxiosResponse<IAlimentoResponse>> {
     try {

@@ -23,13 +23,9 @@ const CadastroHistoricoMedico = (): ReactElement => {
     const salvarHistoricoMedico = (e: React.ChangeEvent<HTMLFormElement>): void => {
         e.preventDefault();
 
-        let dataAtual = new Date();
-
         dispatch(salvar({
             descricao: descricao,
-            remedio: remedio,
-            dataCadastro: dataAtual.toISOString(),
-            dataAtualizacao: null
+            remedio: remedio
         }));
 
         setDescricao('');
@@ -71,7 +67,7 @@ const CadastroHistoricoMedico = (): ReactElement => {
                         />
                     </div>
                     <div className={formGroup}>
-                        <Button type="submit" variant="primary">Cadastrar</Button>
+                        <Button type="submit" variant="primary" className="cursor-pointer">Cadastrar</Button>
                     </div>
                 </form>
             </div>

@@ -1,11 +1,12 @@
 import { ReactElement, useEffect, useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ToastContainer, toast } from 'react-toastify';
-import { LiaRunningSolid } from 'react-icons/lia';
+import { useParams } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { RootState } from "../../redux/root-reducer";
 import { buscar, atualizar } from "../../redux/exercicio/slice";
+
+import useExercicio from "../../hooks/Exercicio/exercicioHook";
 
 import AppLayout from "../../componentes/Layout/AppLayout";
 import ModalToken from '../../componentes/Token';
@@ -24,7 +25,8 @@ const EditarExercicio = (): ReactElement => {
     const [frequencia, setFrequencia] = useState<string>('');
     const [tempo, setTempo] = useState<string>('');
     const [dataCadastro, setDataCadastro] = useState<string>('');
-    const [buscarError, setBuscarErro] = useState<boolean>(false);
+
+    const { formatarTempoInput, formatarTempoParaLong } = useExercicio();
 
     useEffect(() => {
         const exerciciosAtual = exercicios.dados?.[0];
@@ -40,23 +42,23 @@ const EditarExercicio = (): ReactElement => {
 
             setNome(exerciciosData.nome);
             setFrequencia(exerciciosData.frequencia.toString());
-            setTempo(exerciciosData.tempo.toString());
+            setTempo(Number(exerciciosData.tempo).toFixed(2));
             setDataCadastro(exerciciosData.dataCadastro.toString());
         }
     }, [id, exercicios.dados, dispatch])
 
+    const mascaraTempo = (valor: string): void => {
+        setTempo(formatarTempoInput(valor));
+    };
+
     function salvarDados(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
-
-        let dataAtual = new Date();
 
         dispatch(atualizar({
             'id': id,
             'nome': nome,
             'frequencia': frequencia,
-            'tempo': tempo,
-            'dataCadastro': dataCadastro,
-            'dataAtualizar': dataAtual.toISOString()
+            'tempo': formatarTempoParaLong(tempo),
         }));
     }
 
@@ -103,7 +105,8 @@ const EditarExercicio = (): ReactElement => {
                         <Input
                             type='text'
                             value={tempo}
-                            onChange={(e) => setTempo(e.target.value)}
+                            onChange={(e) => mascaraTempo(e.target.value)}
+                            inputMode="decimal"
                             required
                         />
                     </div>

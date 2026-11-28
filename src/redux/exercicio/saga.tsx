@@ -6,17 +6,9 @@ import { revalidarToken, listarSucesso, listarError, listarSemPaginacaoSucesso, 
          apgarSucesso, apgarError, listar as listarAction } from './slice';
 
 import axios, { AxiosResponse } from 'axios';
-import { ISessaoExercicio } from '../../interfaces/sessao/sessao-exercicio.interface';
 import { IExercicioResponse } from '../../interfaces/exercicio/exercicioresponse.interface';
 import { authService } from '../../service/auth';
 import { IExercicio } from '../../interfaces/exercicio/exercicio.interface';
-
-const setUrl: ISessaoExercicio = {
-    url: JSON.parse(sessionStorage.getItem('urls')!),
-    listar: "listarexerciciospaginacao",
-    listarexercicios: "listarexercicios",
-    pessoa: JSON.parse(sessionStorage.getItem('dadosPessoa')!)
-}
 
 function* listar(action: AnyAction): Generator<any, void, AxiosResponse<IExercicioResponse>> {
     try {
@@ -70,8 +62,7 @@ function* listarSemPaginacao() {
 
 function* buscar(action: AnyAction): Generator<any, void, AxiosResponse<IExercicio>> {
     try {
-        let url = authService.getUrls();
-        let dadosPessoa = authService.getUser(); 
+        let url = authService.getUrls();        
 
         const response: AxiosResponse<IExercicio>= yield call(axios.get,`${url?.exercicios.href}/${action.payload.id}`,{
                             headers: {
@@ -98,9 +89,7 @@ function* salvar(action: AnyAction): Generator<any, void, AxiosResponse<void>> {
         let dados = {
             'nome': action.payload.nome,
             'frequencia': action.payload.frequencia,
-            'tempo': action.payload.tempo,
-            'dataCadastro': action.payload.dataCadastro,
-            'dataAtualizar': action.payload.dataAtualizar,
+            'tempo': action.payload.tempo,                        
             'pessoa': {
                 'id': dadosPessoa?.id
             }         

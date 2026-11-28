@@ -65,7 +65,7 @@ const EditarPessoa = (): ReactElement => {
             'dataAtualizacao': dataAtualizacao.toISOString()
         })); 
 
-        navigate('/pessoa', {replace: true});
+        navigate('/editarpessoa/1', {replace: true});
     }
 
     return(
@@ -135,7 +135,7 @@ const EditarPessoa = (): ReactElement => {
                                 />
                             </div>
                             <div className={formGroup}>
-                                <Button type="submit" variant="primary">Atualizar</Button>
+                                <Button type="submit" variant="primary" className="cursor-pointer">Atualizar</Button>
                             </div>
                         </form>
                     </div>

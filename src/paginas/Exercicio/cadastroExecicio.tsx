@@ -86,7 +86,7 @@ const CadastroExecicio = (): ReactElement => {
                         />
                     </div>
                     <div className={formGroup}>
-                        <Button type="submit" variant="primary">Cadastrar</Button>
+                        <Button type="submit" variant="primary" className="cursor-pointer">Cadastrar</Button>
                     </div>
                 </form>
             </div>

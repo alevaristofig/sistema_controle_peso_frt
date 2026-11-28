@@ -1,7 +1,3 @@
-import { useState } from "react";
-import axios from "axios";
-import { IAlimento } from "../../interfaces/alimento/alimento.interface";
-
 const useAlimento = () => {
 
     const formatarCaloria = (caloria: string): string | number => {

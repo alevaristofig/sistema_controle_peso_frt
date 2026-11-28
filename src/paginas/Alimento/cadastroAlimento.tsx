@@ -17,7 +17,7 @@ const CadastroAlimento = (): ReactElement => {
 
     const dispatch = useDispatch();
 
-    const { modalToken, loading } = useSelector((state: RootState) => state.alimento); 
+    const { modalToken } = useSelector((state: RootState) => state.alimento); 
 
     const [nome, setNome] = useState<string>('');
     const [quantidade, setQuantidade] = useState<string>('');

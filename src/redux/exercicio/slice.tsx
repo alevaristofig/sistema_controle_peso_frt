@@ -77,7 +77,7 @@ export const exercicioSlice = createSlice({
         },
         apgarSucesso(state) {
             state.loading = false;
-            toast.success("Exercício apagado com Sucesso!");
+            toast.success("Exercício removido com Sucesso!");
         },
         apgarError(state) {
             state.loading = false;

@@ -87,7 +87,7 @@ export const alimentoSlice = createSlice({
                     (a) => a.id !== action.payload.id
                 );
             }
-            toast.success("Alimento apagado com Sucesso!");
+            toast.success("Alimento removido com Sucesso!");
         },
         apgarError(state, action) {
             state.loading = false;

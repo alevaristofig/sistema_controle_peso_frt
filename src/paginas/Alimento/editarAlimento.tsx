@@ -22,7 +22,7 @@ const EditarAlimento = (): ReactElement => {
     const { loading, alimentos, revalidarToken } = useSelector((state: RootState) => state.alimento);
 
     const [nome,setNome] = useState<string>('');
-    const [quantidade,setQuantidade] = useState<number>();
+    const [quantidade,setQuantidade] = useState<string>('');
     const [caloria,setCaloria] = useState<number | string>();
 
     const { formatarCaloria } = useAlimento();
@@ -45,7 +45,7 @@ const EditarAlimento = (): ReactElement => {
             const alimentoData = alimentos.dados[0];
 
             setNome(alimentoData.nome);
-            setQuantidade(parseInt(alimentoData.quantidade));
+            setQuantidade(alimentoData.quantidade);
             setCaloria(alimentoData.calorias);
         }
     },[id, alimentos.dados, dispatch]);
@@ -95,7 +95,7 @@ const EditarAlimento = (): ReactElement => {
                         <Input 
                             type='text'
                             value={quantidade}                                 
-                            onChange={(e) => setQuantidade(parseInt(e.target.value))} 
+                            onChange={(e) => setQuantidade(e.target.value)} 
                             required 
                         /> 
                     </div>

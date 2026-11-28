@@ -104,7 +104,7 @@ const HistoricoMedico = (): ReactElement => {
                                                                     <div className={actionGroup}>
                                                                         <Link to={`/editarhistoricomedico/${h.id}`} className={btnInfo}>Editar</Link>                                                                        
                                                                         <button type='button' 
-                                                                                    className={btnDanger} 
+                                                                                    className={`${btnDanger} cursor-pointer`}
                                                                                     onClick={() => apagarHistoricoMedico(h.id)}>Apagar</button>
                                                                     </div>
 

@@ -22,7 +22,7 @@ const CadastroPeso = (): ReactElement => {
 
     const [pesoValor,setPesoValor] = useState('');
     const [imc,setImc] = useState<number>(0.00);
-    const [dataCadastro,setDataCadastro] = useState('');
+    const [dataCadastro,setDataCadastro] = useState<string>('');
     const [dataAtualizacao,setDataAtualizacao] = useState<string>("");
 
     const { formatarPeso, formatarPesoInput } = usePeso();
@@ -58,8 +58,7 @@ const CadastroPeso = (): ReactElement => {
         const dados = {
             'valor': formatarPeso(pesoValor),
             'imc': imc,
-            'dataCadastro': montarDataCadastro(dataCadastro),
-            'dataAtualizacao': dataAtualizacao,            
+            'dataCadastro':  new Date(dataCadastro).toISOString(),                   
         };
         
         dispatch(salvar({
@@ -107,7 +106,7 @@ const CadastroPeso = (): ReactElement => {
                             onChange={ e => setDataCadastro(e.target.value)}/>                            
                     </div>
                     <div className={formGroup}>
-                        <Button type="submit" variant="primary">Cadastrar</Button>
+                        <Button type="submit" variant="primary" className="cursor-pointer">Cadastrar</Button>
                     </div>
                 </form>
             </div>

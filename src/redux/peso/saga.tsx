@@ -71,18 +71,19 @@ function* buscar(action: AnyAction): Generator<any, void, AxiosResponse<IPeso>> 
 
 function* salvar(action: AnyAction): Generator<any, void, AxiosResponse<IPesoResponse>> {
     try {
-        let urls = setUrl; 
+        let url = authService.getUrls();
+        const pessoa = authService.getUser();        
         
         action.payload.dados = {
             ...action.payload.dados,
             pessoa: {
-                id: urls.pessoa.id
+                id: pessoa?.id
             }
         }
 
-        yield call(axios.post,`${urls.url.pesos.href}`,action.payload.dados,{
+        yield call(axios.post,`${url?.pesos.href}`,action.payload.dados,{
             headers: {
-                "Authorization": `Bearer ${sessionStorage.getItem('token')}`
+                "Authorization": `Bearer ${authService.getToken()}`
             }
         }); 
 
