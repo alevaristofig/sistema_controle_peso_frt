@@ -44,7 +44,7 @@ const Treinos: React.FC<ITreinos> = ({ treinosDados }) => {
                     <div className={cardClass}>
                         <h5 className={cardTitleClass}>{d.exercicio.nome}</h5>
                         <p className="mt-1 text-sm text-slate-600">
-                            {formatarDiaSemana(d.data)} {formatarData(d.data)}
+                            {formatarDiaSemana(d.dataCadastro)} {formatarData(d.dataCadastro)}
                         </p>
                         <label className="mt-2 block text-sm font-medium text-slate-700">
                             {d.treino === 'S' ? 'Feito' : 'Não Feito'}

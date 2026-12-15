@@ -117,10 +117,10 @@ const HistoricoMedico = (): ReactElement => {
                                         </table>
                                     </div>
                                     {
-                                         historicosMedicos.paginacao.totalPages > 1
+                                         historicosMedicos?.paginacao.totalPages > 1
                                         ?
                                             <div className="mt-4">
-                                                <Paginacao pesos={historicosMedicos.paginacao} url={historicosMedicos.url}/>
+                                                <Paginacao dadosPaginacao={historicosMedicos.paginacao} url={historicosMedicos.url}/>
                                             </div>
                                         :
                                             ''

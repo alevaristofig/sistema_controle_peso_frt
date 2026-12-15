@@ -108,7 +108,7 @@ const Exercicio = (): ReactElement => {
                                 exercicios.paginacao?.totalPages > 1
                                 ?
                                     <div className="mt-4">
-                                        <Paginacao pesos={exercicios.paginacao} url={exercicios.url}/>
+                                        <Paginacao dadosPaginacao={exercicios.paginacao} url={exercicios.url}/>
                                     </div>
                                 :
                                     ''

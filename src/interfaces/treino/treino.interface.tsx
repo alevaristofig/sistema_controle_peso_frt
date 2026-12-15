@@ -6,7 +6,7 @@ export interface ITreino {
     exercicoId: number,
     pessaoId: number,
     nome:string*/
-    data: Date,
+    dataCadastro: Date,
     exercicio: IExercicio,
     id: number,
     pessoaId: number,

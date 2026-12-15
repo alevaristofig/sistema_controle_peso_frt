@@ -8,7 +8,7 @@ const initialState: ITreinoState = {
         paginacao: null,
         url: ''
     },
-    modalToken: false,
+    revalidarToken: false,
     loading: false
 }
 
@@ -27,12 +27,23 @@ export const treinoSlice = createSlice({
             state.loading = false;
             toast.error(action.payload);
         },
-        revalidarToken(state) {   
-            state.modalToken = true;                           
+        salvar: (state,action) => {
+            state.loading = true;
+        },
+        salvarSucesso: (state) => {
+            state.loading = false;
+            toast.success("Treino registrado com Sucesso!");
+        },
+        salvarError: (state,action) => {
+            state.loading = false;
+            toast.error(action.payload);
+        },
+        revalidarToken(state) {               
+            state.revalidarToken = true;                           
         }, 
     }
 });
 
-export const { revalidarToken, listar, listarSucesso, listarError } = treinoSlice.actions;
+export const { revalidarToken, listar, listarSucesso, listarError, salvar, salvarSucesso, salvarError } = treinoSlice.actions;
 
 export default treinoSlice.reducer;

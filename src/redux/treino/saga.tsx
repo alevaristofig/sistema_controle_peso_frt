@@ -1,19 +1,12 @@
 import { all, takeEvery, put, call } from 'redux-saga/effects';
 import { AnyAction } from 'redux-saga';
 
-import { revalidarToken, listarSucesso, listarError } from './slice';
+import { revalidarToken, listarSucesso, listarError, salvarSucesso, salvarError } from './slice';
 
 import axios, { AxiosResponse } from 'axios';
 
 import { authService } from '../../service/auth';
-
-import { ISessaoTreino } from '../../interfaces/sessao/sessao-treino.interface';
 import { ITreinoResponse } from '../../interfaces/treino/treino-response.interface';
-
-const setUrl: ISessaoTreino = {
-    url: JSON.parse(sessionStorage.getItem('urls')!),
-    pessoa: JSON.parse(sessionStorage.getItem('dadosPessoa')!),
-}
 
 function* listar(action: AnyAction): Generator<any, void, AxiosResponse<ITreinoResponse>> {
     try {
@@ -21,7 +14,7 @@ function* listar(action: AnyAction): Generator<any, void, AxiosResponse<ITreinoR
        let url = authService.getUrls(); 
        let dadosPessoa = authService.getUser();  
 
-        const response = yield call(axios.get,`${url?.pessoaexercicio.href}/${dadosPessoa?.id}?page=${action.payload.page}`,{
+        const response = yield call(axios.get,`${url?.pessoaexercicio.href}/${dadosPessoa?.id}?page=${action.payload.page}&size=10&sort=dataCadastro,desc`,{
             headers: {
                 "Authorization": `Bearer ${authService.getToken()}`
             }
@@ -35,7 +28,7 @@ function* listar(action: AnyAction): Generator<any, void, AxiosResponse<ITreinoR
         }
 
         yield put(listarSucesso(responsePessoaExercicio));
-    } catch(error: any) {
+    } catch(error: any) {        
          if(error.response.status === 401) {
             yield put(revalidarToken());
         } else {        
@@ -44,6 +37,36 @@ function* listar(action: AnyAction): Generator<any, void, AxiosResponse<ITreinoR
     }
 }
 
+function* salvar(action: AnyAction): Generator<any, void, AxiosResponse<ITreinoResponse>> {
+    try {
+        
+        let url = authService.getUrls(); 
+        let dadosPessoa = authService.getUser();
+
+        let dados = {
+            'pessoaId': {
+                'id': dadosPessoa?.id
+            },
+            'exercicioId': {
+                'id': action.payload.dados.exercicioId
+            },
+            'treino': action.payload.dados.treino
+        };       
+
+        yield call(axios.post,`${url?.pessoaexercicio.href}`,dados,{
+            headers: {
+                "Authorization": `Bearer ${authService.getToken()}` ,
+            }
+        });
+
+        yield put(salvarSucesso());
+
+    } catch(error) {
+        yield put(salvarError);
+    }
+}
+
 export default all([
     takeEvery('treino/listar', listar),
+    takeEvery('treino/salvar', salvar),
 ])

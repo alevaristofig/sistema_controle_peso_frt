@@ -177,7 +177,7 @@ const Peso = (): ReactElement => {
                                     pesos.paginacao.totalPages > 1
                                     ?
                                         <div className="mt-4">
-                                            <Paginacao pesos={pesos.paginacao} url={pesos.url}/>
+                                            <Paginacao dadosPaginacao={pesos.paginacao} url={pesos.url}/>
                                         </div>
                                     :
                                         ''

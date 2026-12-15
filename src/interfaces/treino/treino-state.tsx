@@ -6,6 +6,6 @@ export interface ITreinoState {
         paginacao: any,
         url: string
     },   
-    modalToken: boolean,
+    revalidarToken: boolean,
     loading: boolean
 }

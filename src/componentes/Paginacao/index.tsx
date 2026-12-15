@@ -2,7 +2,7 @@ import { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 
 type PaginacaoProps = {
-    pesos: {
+    dadosPaginacao: {
         totalPages: number;
         number: number;
     };
@@ -17,9 +17,9 @@ const linkHover = 'text-slate-700 hover:bg-slate-50';
 const linkDesabilitado =
     'cursor-not-allowed border border-slate-300 px-3 py-2 text-sm text-slate-400 bg-slate-100';
 
-const Paginacao = ({ pesos, url }: PaginacaoProps): ReactElement => {
-    const paginaAtualBackend = pesos.number;
-    const totalPages = pesos.totalPages;
+const Paginacao = ({ dadosPaginacao, url }: PaginacaoProps): ReactElement => {
+    const paginaAtualBackend = dadosPaginacao.number;
+    const totalPages = dadosPaginacao.totalPages;
     const naPrimeira = paginaAtualBackend === 0;
     const naUltima = paginaAtualBackend === totalPages - 1;
 
